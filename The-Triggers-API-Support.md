@@ -13,7 +13,7 @@ api_client.get_trigger(:tags, 42)
 To update a trigger by ID, use `#update_trigger` method.
 
 ``` ruby
-api_client.update_trigger(:tags, 42, :match_name => "my-tag-renamed", :tracn_opens => true)
+api_client.update_trigger(:tags, 42, :match_name => "my-tag-renamed", :track_opens => true)
 ```
 
 To remove a trigger by ID, use `#delete_trigger` method.
