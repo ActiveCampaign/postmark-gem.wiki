@@ -1,1 +1,23 @@
-Yet to be written.
+You can use a `Postmark::ApiClient` instance to manage Triggers. To create a new trigger of a specified type, use `#create_trigger` method.
+
+``` ruby
+api_client.create_trigger(:tags, :match_name => "my-tag", :track_opens => true)
+```
+
+To get a trigger’s details by ID, use `#get_triggers` method.
+
+``` ruby
+api_client.get_trigger(:tags, 42)
+```
+
+To update a trigger by ID, use `#update_trigger` method.
+
+``` ruby
+api_client.update_trigger(:tags, 42, :match_name => "my-tag-renamed", :tracn_opens => true)
+```
+
+To remove a trigger by ID, use `#delete_trigger` method.
+
+``` ruby
+api_client.delete_trigger(:tags, 42)
+```
