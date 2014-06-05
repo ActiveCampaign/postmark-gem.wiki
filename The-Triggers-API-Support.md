@@ -2,28 +2,33 @@ You can use a `Postmark::ApiClient` instance to manage Triggers. To create a new
 
 ``` ruby
 api_client.create_trigger(:tags, :match_name => "my-tag", :track_opens => true)
+# => {:id=>42, :match_name=>"my-tag", :track_opens=>true}
 ```
 
 To get a trigger’s details by ID, use `#get_triggers` method.
 
 ``` ruby
 api_client.get_trigger(:tags, 42)
+# => {:id=>42, :match_name=>"my-tag", :track_opens=>true} 
 ```
 
 To update a trigger by ID, use `#update_trigger` method.
 
 ``` ruby
 api_client.update_trigger(:tags, 42, :match_name => "my-tag-renamed", :track_opens => true)
+# => {:id=>42, :match_name=>"my-tag-renamed", :track_opens=>true}
 ```
 
 To remove a trigger by ID, use `#delete_trigger` method.
 
 ``` ruby
 api_client.delete_trigger(:tags, 42)
+# => {:error_code=>0, :message=>"Tag 3870 removed."} 
 ```
 
 To access all created triggers of a specified type, use `#triggers` enumerator.
 
 ``` ruby
 api_client.triggers(:tags).take(20)
+# => [{:id=>42, :match_name=>"my-tag-renamed", :track_opens=>true}]
 ```
