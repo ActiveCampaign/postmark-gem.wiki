@@ -21,3 +21,9 @@ To remove a trigger by ID, use `#delete_trigger` method.
 ``` ruby
 api_client.delete_trigger(:tags, 42)
 ```
+
+To access all created triggers of a specified type, use `#triggers` enumerator.
+
+``` ruby
+api_client.triggers(:tags).take(20)
+```
