@@ -1,3 +1,5 @@
+### Inbound and Outbound
+
 Use `#get_messages` to retrieve messages (`:count` and `:offset` parameters 
 control pagination). Access inbound messages by passing `:inbound => true` as
 a parameter.
@@ -30,3 +32,25 @@ client.messages.lazy.select { |m| DateTime.parse(m[:received_at]).day.even? }.fi
 
 You can get more details about the underlying endpoints and parameters they
 accept in [Postmark Developer Docs](http://developer.postmarkapp.com/developer-messages.html).
+
+### Accessing Opens
+
+Use `#get_opens` to retrieve opens (`:count` and `:offset` parameters 
+control pagination).
+
+``` ruby
+client.get_opens(count: 1, offset: 0)
+```
+
+Use `#get_opens_by_message_id` to access opens related to a specific message.
+
+``` ruby
+client.get_opens_by_message_id('41f03342-xxxx-xxxx-xxxx-558caedb5e82', count: 1, offset: 0)
+```
+
+There are also two enumerators serving the same purpose:
+
+``` ruby
+client.opens.take(3)
+client.opens_by_message_id('41f03342-xxxx-xxxx-xxxx-558caedb5e82').first
+```
