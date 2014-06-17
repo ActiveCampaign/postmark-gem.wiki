@@ -30,9 +30,6 @@ client.messages.lazy.select { |m| DateTime.parse(m[:received_at]).day.even? }.fi
 # => [{...}, {...}]
 ```
 
-You can get more details about the underlying endpoints and parameters they
-accept in [Postmark Developer Docs](http://developer.postmarkapp.com/developer-messages.html).
-
 ### Accessing Opens
 
 Use `#get_opens` to retrieve opens (`:count` and `:offset` parameters 
@@ -58,3 +55,6 @@ client.opens.take(3)
 client.opens_by_message_id('41f03342-xxxx-xxxx-xxxx-558caedb5e82').first
 # => {...}
 ```
+
+You can get more details about the underlying endpoints and parameters they
+accept in [Postmark Developer Docs](http://developer.postmarkapp.com/developer-messages.html).
