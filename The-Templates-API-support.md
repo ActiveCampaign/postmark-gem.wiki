@@ -1,5 +1,7 @@
 The full API documentation can be found [on the Postmark site](http://developer.postmarkapp.com/developer-api-templates.html).
 
+For full documentation about our templating language, [you can read the project wiki page](https://github.com/wildbit/mustachio/wiki).
+
 The Templates API uses the server-level API client.
 
 ``` ruby
@@ -83,3 +85,15 @@ client.delete_template(2)
 ```
 
 ### Validating a template
+
+We also have an API endpoint to validate an example template provided and also provide an example structure for the template model to provide when sending with this template. 
+
+``` ruby
+client.validate_template(html_body: '<html><body>Welcome to {{product}}, {{name}}!</body></html>')
+
+# => {:all_content_is_valid=>true, :html_body=>{:content_is_valid=>true, :validation_errors=>[], :rendered_content=>"<html><head></head><body>Welcome to product_Value, name_Value!</body></html>"}, :text_body=>nil, :subject=>nil, :suggested_template_model=>{"product"=>"product_Value", "name"=>"name_Value"}}
+
+client.validate_template(subject: '{{#each}}')
+
+# => {:all_content_is_valid=>false, :html_body=>nil, :text_body=>nil, :subject=>{:content_is_valid=>false, :validation_errors=>[{:message=>"The 'each' block being opened requires a model path to be specified in the form '{#each <name>}'.", :line=>1, :character_position=>1}], :rendered_content=>nil}, :suggested_template_model=>nil}
+```
