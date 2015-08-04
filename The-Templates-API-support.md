@@ -1,5 +1,20 @@
+The full API documentation can be found [on the Postmark site](http://developer.postmarkapp.com/developer-api-templates.html).
+
 ### Sending an email with template
 
+The `#deliver_with_template` method accepts almost all the same options as the regular `#deliver` method with a few differences. First, you don't include `:text_body`, `:html_body`, or `:subject` as that data will be generated from your template. You will need to include `:template_id`, which is the id of the template you want to use and `:template_model` which is a hash containing the variables your template requires. The minimum request info required would look like:
+
+``` ruby
+client.deliver_with_template(from: 'sheldon@bigbangtheory.com',
+                             to: 'Penny <penny@bigbangtheory.com>',
+                             template_id: 123,
+                             template_model: {
+                               name: 'Penny',
+                               message: 'Bazinga!'
+                             })
+```
+
+You can still include the other fields that `#deliver` accepts such as `:attachments`, `:tag`, `:track_opens`, and others. You can view the full list of options here: http://developer.postmarkapp.com/developer-api-templates.html#email-with-template
 ### Getting templates
 
 ### Getting a single template
