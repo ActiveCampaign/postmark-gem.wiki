@@ -15,9 +15,33 @@ client.deliver_with_template(from: 'sheldon@bigbangtheory.com',
 ```
 
 You can still include the other fields that `#deliver` accepts such as `:attachments`, `:tag`, `:track_opens`, and others. You can view the full list of options here: http://developer.postmarkapp.com/developer-api-templates.html#email-with-template
+
 ### Getting templates
 
+You can list your templates by using the `#get_templates` methods, with `:count` and `:offset` to paginate through.
+
+``` ruby
+total_count, templates = client.get_templates(count: 2, offset: 0)
+
+templates.first
+# => {:active=>true, :template_id=>1, :name=>"Welcome email"}
+```
+
+We also provide an enumerator interface at `#templates`.
+
+``` ruby
+client.templates.lazy.select { |t| t[:name].start_with?("Onboarding") }
+``` 
+
 ### Getting a single template
+
+You can get the full template information by using the `#get_template` method.
+
+``` ruby
+client.get_template(1)
+
+# => {:name=>"Welcome", :template_id=>1, :subject=>"Hello from {{product}}!", :html_body=>nil, :text_body=>"This is {{product}} email.", :associated_server_id=>1, :active=>true}
+``` 
 
 ### Creating a template
 
