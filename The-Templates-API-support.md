@@ -86,7 +86,7 @@ client.delete_template(2)
 
 ### Validating a template
 
-We also have an API endpoint to validate an example template provided and also provide an example structure for the template model to provide when sending with this template. 
+We also have an API endpoint to validate an example template provided and also provide an example structure for the template model to provide when sending with this template. Full information about this endpoint can be found [at the Postmark API docs](http://developer.postmarkapp.com/developer-api-templates.html#validate-template).
 
 ``` ruby
 client.validate_template(html_body: '<html><body>Welcome to {{product}}, {{name}}!</body></html>')
