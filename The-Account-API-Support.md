@@ -1,4 +1,4 @@
-The postmark gem also helps you to communicate with the [Postmark Account API](http://developer.postmarkapp.com/account-api.html). To get started you will need an account-wise access token which you can find on the Account tab in your Postmark account. When you have it, create an instance of `Postmark::AccountApiClient` like shown below:
+The postmark gem also helps you to communicate with the [Postmark Account API](https://postmarkapp.com/developer/user-guide/managing-your-account). To get started you will need an account-wise access token which you can find on the [API Tokens](https://account.postmarkapp.com/api_tokens) tab in your Postmark account. When you have it, create an instance of `Postmark::AccountApiClient` like shown below:
 
 ``` ruby
 client = Postmark::AccountApiClient.new(token, secure: true)
@@ -12,7 +12,7 @@ The second optional argument for the Account API client is the options hash. The
 
 ### Managing Sender Signatures
 
-The client allows you to automate your sender signatures’ management. For example, use the code below to [get a list](http://developer.postmarkapp.com/developer-signatures.html#get-signatures) of first N signatures:
+The client allows you to automate your sender signatures’ management. For example, use the code below to [get a list](https://postmarkapp.com/developer/api/signatures-api#list-sender-signatures) of first N signatures:
 
 ``` ruby
 client.get_signatures(offset: 0, count: 30)
@@ -35,49 +35,49 @@ client.signatures.count # Calculates a count through iteration
 # => 1
 ```
 
-[Create new](http://developer.postmarkapp.com/developer-signatures.html#create-new) signatures:
+[Create new](https://postmarkapp.com/developer/api/signatures-api#create-signature) signatures:
 
 ``` ruby
 client.create_sender(name: 'Postmark', from_email: 'support@postmarkapp.com')
 # => {:domain=>"postmarkapp.com", :email_address=>"support@postmarkapp.com", :reply_to_email_address=>"", :name=>"Postmark", :confirmed=>false, ..., :id=>1}
 ```
 
-[Update existing](http://developer.postmarkapp.com/developer-signatures.html#edit-signature) signatures:
+[Update existing](https://postmarkapp.com/developer/api/signatures-api#edit-signature) signatures:
 
 ``` ruby
 client.update_sender(1, name: 'Postmarkapp')
 # => {:domain=>"wildbit.com", :email_address=>"support@postmarkapp.com", :reply_to_email_address=>"", :name=>"Postmarkapp", :confirmed=>false, ..., :id=>1}
 ```
 
-[Get details](http://developer.postmarkapp.com/developer-signatures.html#get-signature) for a signature:
+[Get details](https://postmarkapp.com/developer/api/signatures-api#sender-signature) for a signature:
 
 ``` ruby
 client.get_sender(1)
 # => {:domain=>"wildbit.com", :email_address=>"support@postmarkapp.com", ... }
 ```
 
-[Check on SPF](http://developer.postmarkapp.com/developer-signatures.html#verify-spf) verification status:
+[Check on SPF](https://postmarkapp.com/developer/api/signatures-api#verify-spf) verification status:
 
 ``` ruby
 client.verified_sender_spf?(129549)
 # => true 
 ```
 
-[Re-send](http://developer.postmarkapp.com/developer-signatures.html#resend-confirmation) confirmation email for a signature:
+[Re-send](https://postmarkapp.com/developer/api/signatures-api#resend-confirmation) confirmation email for a signature:
 
 ``` ruby
 client.resend_sender_confirmation(1)
 # => {:error_code=>0, :message=>"Confirmation email for Sender Signature support@postmarkapp.com was re-sent."} 
 ```
 
-[Request DKIM record](http://developer.postmarkapp.com/developer-signatures.html#request-new) renewal:
+[Request DKIM record](https://postmarkapp.com/developer/api/signatures-api#request-dkim) renewal:
 
 ``` ruby
 client.request_new_sender_dkim(1)
 # => {:dkim_text_value => '', ...}
 ```
 
-[Delete](http://developer.postmarkapp.com/developer-signatures.html#delete-signature) a signature:
+[Delete](https://postmarkapp.com/developer/api/signatures-api#delete-signature) a signature:
 
 ``` ruby
 client.delete_signature(1)
@@ -85,7 +85,7 @@ client.delete_signature(1)
 ```
 ### Managing Domains
 
-The client allows you to automate your domain management. For example, use the code below to [get a list](http://developer.postmarkapp.com/developer-api-domains.html#domains-list) of the first N domains:
+The client allows you to automate your domain management. For example, use the code below to [get a list](https://postmarkapp.com/developer/api/domains-api#list-domains) of the first N domains:
 
 ``` ruby
 client.get_domains(offset: 0, count: 30)
@@ -107,42 +107,42 @@ client.domains.count # Calculates a count through iteration
 # => 1
 ```
 
-[Create new](http://developer.postmarkapp.com/developer-api-domains.html#create-domain) domains:
+[Create new](https://postmarkapp.com/developer/api/domains-api#create-domain) domains:
 
 ``` ruby
 client.create_domain(name: 'postmarkapp.com', return_path_domain: 'return.postmarkapp.com')
 # => {"name": "postmarkapp.com", return_path_domain:"return.postmarkapp.com", "spf_verified": false, "spf_host": "postmarkapp.com", "spf_text_value": "v=spf1 a mx include:spf.mtasv.net ~all", "dkimverified": false, ..., "id": 1}
 ```
 
-[Update existing](http://developer.postmarkapp.com/developer-api-domains.html#edit-domain) domains:
+[Update existing](https://postmarkapp.com/developer/api/domains-api#edit-domain) domains:
 
 ``` ruby
 client.update_domain(1, return_path_domain: 'updated-return.postmarkapp.com')
 # => {"name": "postmarkapp.com", return_path_domain:"updated-return.postmarkapp.com", "spf_verified": false, "spf_host": "postmarkapp.com", "spf_text_value": "v=spf1 a mx include:spf.mtasv.net ~all", "dkimverified": false, ..., "id": 1}
 ```
 
-[Get details](http://developer.postmarkapp.com/developer-api-domains.html#domain) for a domain:
+[Get details](https://postmarkapp.com/developer/api/domains-api#domain) for a domain:
 
 ``` ruby
 client.get_domain(1)
 # => {"name": "postmarkapp.com", return_path_domain:"return.postmarkapp.com", "spf_verified": false, "spf_host": "postmarkapp.com", "spf_text_value": "v=spf1 a mx include:spf.mtasv.net ~all", "dkimverified": false, ..., "id": 1}
 ```
 
-[Check on SPF](http://developer.postmarkapp.com/developer-api-domains.html#verify-spf) verification status:
+[Check on SPF](https://postmarkapp.com/developer/api/domains-api#verify-spf) verification status:
 
 ``` ruby
 client.verified_domain_spf?(1345)
 # => true
 ```
 
-[Rotate DKIM record](http://developer.postmarkapp.com/developer-api-domains.html#rotate-dkim) for domain:
+[Rotate DKIM record](https://postmarkapp.com/developer/api/domains-api#rotate-dkim) for domain:
 
 ``` ruby
 client.rotate_domain_dkim(1)
 # => {:dkim_text_value => '', ...}
 ```
 
-[Delete](http://developer.postmarkapp.com/developer-api-domains.html#delete-domain) a domain:
+[Delete](https://postmarkapp.com/developer/api/domains-api#delete-domainain) a domain:
 
 ``` ruby
 client.delete_domain(1)
@@ -151,7 +151,7 @@ client.delete_domain(1)
 
 ### Managing Servers
 
-You can automatically scale your architecture by exploiting the Servers API. Start with [loading a list](http://developer.postmarkapp.com/developer-servers.html#get-servers) of your first 10 servers:
+You can automatically scale your architecture by exploiting the Servers API. Start with [loading a list](https://postmarkapp.com/developer/api/servers-api#list-servers) of your first 10 servers:
 
 ``` ruby
 client.get_servers(count: 10)
@@ -165,28 +165,28 @@ client.servers.take(3).map { |s| s[:id] }
 # => [1]
 ```
 
-[Create new](http://developer.postmarkapp.com/developer-servers.html#create-new) servers:
+[Create new](https://postmarkapp.com/developer/api/servers-api#create-server) servers:
 
 ``` ruby
 client.create_server(name: 'Server', color: 'red')
 # => {:id=>2, :name=>"Server", :api_tokens=>[...], :server_link=>"...", :color=>"red", :smtp_api_activated=>false, :raw_email_enabled=>false, :inbound_address=>"...", :inbound_hook_url=>"", :bounce_hook_url=>"", :inbound_domain=>"", :inbound_hash=>"..."}
 ```
 
-[Get info](http://developer.postmarkapp.com/developer-servers.html#get-server) of an existing server:
+[Get info](https://postmarkapp.com/developer/api/servers-api#get-server) of an existing server:
 
 ``` ruby
 client.get_server(2)
 # => {:id=>2, :name=>"Server", ... }
 ```
 
-[Update info](http://developer.postmarkapp.com/developer-servers.html#edit-server) for an existing server:
+[Update info](https://postmarkapp.com/developer/api/servers-api#edit-server) for an existing server:
 
 ``` ruby
 client.update_server(2, name: 'Server 2')
 # => {:id=>2, :name=>'Server 2',...}
 ```
 
-[Delete](http://developer.postmarkapp.com/developer-servers.html#delete-server) a server:
+[Delete](https://postmarkapp.com/developer/api/servers-api#delete-server) a server:
 
 ``` ruby
 client.delete_server(2)
@@ -195,4 +195,4 @@ client.delete_server(2)
 
 ### Additional Information
 
-For additional documentation, please refer to the [API docs](http://developer.postmarkapp.com/account-api.html). If you feel lost, feel free to mail us at [support@postmarkapp.com](mailto:support@postmarkapp.com).
+For additional documentation, please refer to the [API docs](https://postmarkapp.com/developer/api/overview). If you feel lost, feel free to mail us at [support@postmarkapp.com](mailto:support@postmarkapp.com).
