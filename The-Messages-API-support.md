@@ -32,7 +32,7 @@ client.messages.lazy.select { |m| DateTime.parse(m[:received_at]).day.even? }.fi
 
 ### Accessing Opens
 
-Use `#get_opens` to retrieve opens (`:count` and `:offset` parameters 
+*Requires v1.3.0 or above.* Use `#get_opens` to retrieve opens (`:count` and `:offset` parameters 
 control pagination).
 
 ``` ruby
@@ -53,6 +53,32 @@ There are also two enumerators serving the same purpose:
 client.opens.take(3)
 # => [...]
 client.opens_by_message_id('41f03342-xxxx-xxxx-xxxx-558caedb5e82').first
+# => {...}
+```
+
+### Accessing Clicks
+
+*Requires v1.11.0 or above.* Use `#get_clicks` to retrieve clicks (`:count` and `:offset` parameters 
+control pagination).
+
+``` ruby
+client.get_clicks(offset:0, count:1)
+# => [{:click_location=>"HTML", :client=>{"Name"=>"unknown", "Company"=>"unknown", "Family"=>"unknown"}, :os=>{"Name"=>"unknown", "Company"=>"unknown", "Family"=>"unknown"}, :platform=>"Unknown", :user_agent=>"", :original_link=>"https://example.com", :geo=>{"CountryISOCode"=>"US", "Country"=>"United States", "RegionISOCode"=>"NJ", "Region"=>"New Jersey", "City"=>"Parsippany", "Zip"=>"07054", "Coords"=>"40.8597,-74.4026", "IP"=>"147.75.197.35"}, :message_id=>"41f03342-xxxx-xxxx-xxxx-558caedb5e82", :received_at=>"2018-03-12T14:19:21-04:00", :tag=>"", :recipient=>"user@example.com"}] 
+```
+
+Use `#get_clicks_by_message_id` to access clicks related to a specific message.
+
+``` ruby
+client.get_clicks_by_message_id('41f03342-xxxx-xxxx-xxxx-558caedb5e82', count: 1, offset: 0)
+# => [{:click_location=>"HTML", :client=>{"Name"=>"unknown", "Company"=>"unknown", "Family"=>"unknown"}, :os=>{"Name"=>"unknown", "Company"=>"unknown", "Family"=>"unknown"}, :platform=>"Unknown", :user_agent=>"", :original_link=>"https://example.com", :geo=>{"CountryISOCode"=>"US", "Country"=>"United States", "RegionISOCode"=>"NJ", "Region"=>"New Jersey", "City"=>"Parsippany", "Zip"=>"07054", "Coords"=>"40.8597,-74.4026", "IP"=>"147.75.197.35"}, :message_id=>"41f03342-xxxx-xxxx-xxxx-558caedb5e82", :received_at=>"2018-03-12T14:19:21-04:00", :tag=>"", :recipient=>"user@example.com"}] 
+```
+
+There are also two enumerators serving the same purpose:
+
+``` ruby
+client.clicks.take(3)
+# => [...]
+client.clicks_by_message_id('41f03342-xxxx-xxxx-xxxx-558caedb5e82').first
 # => {...}
 ```
 
