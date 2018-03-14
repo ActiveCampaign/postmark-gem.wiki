@@ -25,6 +25,29 @@ client.deliver_with_template(from: 'sheldon@bigbangtheory.com',
 
 You can still include the other fields that `#deliver` accepts such as `:attachments`, `:tag`, `:track_opens`, and others. You can view the full list of options here: http://developer.postmarkapp.com/developer-api-templates.html#email-with-template
 
+### Sending many emails with templates
+
+When you have many templated emails to send at once (e.g., you need to alert multiple users on an event), the `#deliver_in_batches_with_templates` method can come in handy. Provide it with an array of message attributes accepted by `#deliver_with_template` and it will send them all in batches of size `Postmark::ApiClient#max_batch_size`.
+
+``` ruby
+messages = [
+  {
+    template_id: 42,
+    to: 'alice@example.org',
+    # other attributes
+  },
+  {
+    template_id: 43,
+    to: 'bob@example.org',
+    # other attributes
+  },
+  # ...
+]
+client.deliver_in_batches_with_templates(messages)
+
+# => [{:to=>"alice@example.org", :submitted_at=>"2018-03-14T09:56:50.4288265-04:00", :message_id=>"59fdb4f9-xxxx-xxxx-xxxx-b2ec518f3892", :error_code=>0, :message=>"OK"}, {:error_code=>1101, :message=>"The 'TemplateId' associated with this request is not valid or was not found."}]
+```
+
 ### Getting templates
 
 You can list your templates by using the `#get_templates` methods, with `:count` and `:offset` to paginate through.
