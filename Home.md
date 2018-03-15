@@ -1,1 +1,1 @@
-Welcome to the postmark-gem wiki!
+Thank you for your interest in the Postmark Ruby gem! We recommend reading the [README](https://github.com/wildbit/postmark-gem/blob/master/README.md) first and then checking out the more detailed Wiki sections relevant to your use of Postmark. You will find the list on the right 👉
