@@ -1,5 +1,7 @@
 You can use a `Postmark::ApiClient` instance to manage Triggers. To [create a new trigger](http://developer.postmarkapp.com/developer-triggers.html#create-trigger-tag) of a specified type, use `#create_trigger` method.
 
+## Tag Triggers
+
 To create tag trigger use the method in following way:
 
 ``` ruby
