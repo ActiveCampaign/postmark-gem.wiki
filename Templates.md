@@ -2,83 +2,84 @@ For these API requests you will need to use a server API token.
 Once you obtain it, you will need to use server API client.
 
 ``` java
-ApiClient client = Postmark.getApiClient(<server token>);
+server_token = 'xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx'
+client = Postmark::ApiClient.new(server_token)
 ```
 
 **Get list of available templates**
 
-``` java
-// get list of templates
-Templates templates = client.getTemplates(Parameters.init().build("offset", 0).build("count", 4));
+``` ruby
+total_count, templates = client.get_templates(count: 2, offset: 0)
 
-// get name of the first template in the list
-templates.getTemplates().get(0).getName();
+templates.first
+# => {:active=>true, :template_id=>1, :name=>"Welcome email", :alias=>nil}
 ```
 
 **Get template by ID**
 
-``` java
-Templates templates = client.getTemplates(Parameters.init().build("offset", 0).build("count", 4));
-Integer templateId = templates.getTemplates().get(0).getTemplateId();
+You can get the full template information by using it's ID or alias. You can identify the template by either it's `:template_id` or `:alias`.
 
-// get template by ID
-Template template = client.getTemplate(templateId);
+``` ruby
+# get template by ID
+client.get_template(1)
+
+# => {:name=>"Welcome", :template_id=>1, :subject=>"Hello from {{product}}!", :html_body=>nil, :text_body=>"This is {{product}} email.", :associated_server_id=>1, :active=>true, :alias=>nil}
 ``` 
 
 **Get template by Alias**
 
-``` java
-String templateAlias = "mytemplate"
+``` ruby
+# get template by Alias
+client.get_template('test_alias')
 
-// get template by Alias
-Template template = client.getTemplate(templateAlias);
+# => {:name=>"Welcome", :template_id=>1, :subject=>"Hello from {{product}}!", :html_body=>nil, :text_body=>"This is {{product}} email.", :associated_server_id=>1, :active=>true, :alias=>"test_alias"}
 ``` 
 
 **Create a new template**
 
-``` java
-TemplateContent template = new TemplateContent();
-template.setHtmlBody("test html");
-template.setTextBody("test text");
-template.setName("name");
-template.setSubject("subject");
+You can easily create template with `create_template` method:
 
-// create a new template
-BaseTemplate response = client.createTemplate(template);
+``` ruby
+client.create_template(name:'Welcome', 
+                       alias: 'welcome-v2',
+                       subject: 'Welcome email', 
+                       html_body: '<html><body>Welcome, {{name}}!</body></html>', 
+                       text_body: 'Welcome, {{name}}!')
+# => {:template_id=>2, :alias=>"welcome-v2", :name=>"Welcome", :active=>true}
 ```
 
 **Update template by ID**
 
-``` java
-TemplateContent template = new TemplateContent();
-templateContent.setName("new name");
+You can update template by identifying it by ID or Alias and providing template data you wish to update.
 
-// update template 
-BaseTemplate response = client.setTemplate(templateId, templateContent);
+``` ruby
+client.update_template(1, name: 'Welcome to our product')
+
+# => {:template_id=>1, :alias=>null, :name=>"Welcome to our product", :active=>true}
 ```
 
 **Update template by Alias**
 
-``` java
-String templateAlias = "mytemplate"
-TemplateContent template = new TemplateContent();
-templateContent.setName("new name");
+``` ruby
+client.update_template('welcome-v2', name: 'Welcome to our product')
 
-// update template 
-BaseTemplate response = client.setTemplate(templateAlias, templateContent);
+# => {:template_id=>2, :alias=>"welcome-v2", :name=>"Welcome to our product", :active=>true}
 ```
 
 **Delete template by ID**
 
-``` java
-String response = client.deleteTemplate(templateId);
+``` ruby
+client.delete_template(2)
+
+# => {:error_code=>0, :message=>"Template 2 removed."}
 ```
 
 **Delete template by Alias**
 
-``` java
-String templateAlias = "mytemplate"
-String response = client.deleteTemplate(templateAlias);
+``` ruby
+client.delete_template('template_alias')
+
+# => {:error_code=>0, :message=>"Template 2 removed."}
 ```
 
 **Validate template**
