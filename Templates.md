@@ -84,7 +84,7 @@ client.delete_template('template_alias')
 
 **Validate template**
 
-We also have an API endpoint to validate an example template provided and also provide an example structure for the template model to provide when sending with this template. Full information about this endpoint can be found at the [Postmark API docs](https://postmarkapp.com/developer/api/templates-api#delete-template).
+We also have an API endpoint to validate an example template provided and also provide an example structure for the template model to provide when sending with this template. Full information about this endpoint can be found at the [Postmark API docs](https://postmarkapp.com/developer/api/templates-api#validate-template).
 
 ``` ruby
 client.validate_template(html_body: '<html><body>Welcome to {{product}}, {{name}}!</body></html>')
@@ -98,66 +98,39 @@ client.validate_template(subject: '{{#each}}')
 
 **Send email with template**
 
-Model will be in this case provided as a string.
+The `deliver_with_template` method accepts almost all the same options as the regular `deliver` method with a few differences. First, you don't include :text_body, :html_body, or :subject as that data will be generated from your template. You will need to include :template_id or :template_alias for the template you want to use and :template_model which is a hash containing the variables your template requires. The minimum request info required would look like:
 
-``` java
-TemplatedMessage message = new TemplatedMessage("igor@example.com", "tema@example.com");
-message.setTemplateId(templateId);
-
-//set model as String
-String modelString = "{\"total\" : \"totalValue\"}";
-message.setTemplateModel(modelString);
-
-// send email with template
-MessageResponse response = client.deliverMessageWithTemplate(message);
+``` ruby
+client.deliver_with_template(from: 'sheldon@bigbangtheory.com',
+                             to: 'Penny <penny@bigbangtheory.com>',
+                             template_id: 123,
+                             template_model: {
+                               name: 'Penny',
+                               message: 'Bazinga!'
+                             })
 ```
 
-**Send email with template**
-
-Model will be in this case provided as a Hash Map.
-
-``` java
-TemplatedMessage message = new TemplatedMessage("igor@example.com", "tema@example.com");
-message.setTemplateId(templateId);
-
-// set model as HashMap
-HashMap model = new HashMap<String, Object>();
-model.put("product_name", "hey product");
-model.put("total", "totalValue");
-model.put("name", "nameValue");
-
-message.setTemplateModel(model);
-MessageResponse response = client.deliverMessage(message);
-``` 
-
-To send email with template and with attachments, you would do something like this:
-
-``` java
-TemplatedMessage message = new TemplatedMessage("igor@example.com", "tema@example.com");
-message.setTemplateId(templateId);
-
-// set model as HashMap
-HashMap model = new HashMap<String, Object>();
-model.put("product_name", "hey product");
-model.put("total", "totalValue");
-model.put("name", "nameValue");
-
-message.setTemplateModel(model);
-message.addAttachment("test.txt","text content will go here","application/txt");
-message.addAttachment("/Path/To/Your/File/file.pdf");
-
-MessageResponse response = client.deliverMessage(message);
-``` 
-
-For more examples on how to add attachments, check out [email sending section](https://github.com/wildbit/postmark-java/wiki/Email-sending).
+You can still include the other fields that `deliver` method accepts such as :attachments, :tag, :track_opens, and others. You can view the full list of options at [Postmark API Docs](http://developer.postmarkapp.com/developer-api-templates.html#email-with-template)
 
 **Send batch email with templates**
 
-``` java
-ArrayList<TemplatedMessage> messages = new ArrayList<>();
-messages.add(new TemplatedMessage("igor@example.com", "tema@example.com", templateId));
-messages.add(new TemplatedMessage("igor@example.com", "milan@example.com", templateId));
+When you have many templated emails to send at once (e.g., you need to alert multiple users on an event), the `deliver_in_batches_with_templates` method can come in handy. Provide it with an array of message attributes accepted by `deliver_with_template` and it will send them all in batches.
 
-// send batch email with template
-ArrayList<MessageResponse> responses = client.deliverMessageWithTemplate(messages);
+``` ruby
+messages = [
+  {
+    template_id: 42,
+    to: 'alice@example.org',
+    # other attributes
+  },
+  {
+    template_id: 43,
+    to: 'bob@example.org',
+    # other attributes
+  },
+  # ...
+]
+client.deliver_in_batches_with_templates(messages)
+
+# => [{:to=>"alice@example.org", :submitted_at=>"2018-03-14T09:56:50.4288265-04:00", :message_id=>"59fdb4f9-xxxx-xxxx-xxxx-b2ec518f3892", :error_code=>0, :message=>"OK"}, {:error_code=>1101, :message=>"The 'TemplateId' associated with this request is not valid or was not found."}]
 ```
