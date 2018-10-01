@@ -91,7 +91,7 @@ Depending on parameter you set, link tracking will be enabled on plain text body
 Notice that we set track_links field to :html_and_text, to enable link tracking for both plain text and html parts for this message.
 
 ``` ruby
-  message = Mail.new do
+message = Mail.new do
   from            'sheldon@bigbangtheory.com'
   to              'Leonard Hofstadter <leonard@bigbangtheory.com>'
   subject         'Re: What, to you, is a large crowd?'
