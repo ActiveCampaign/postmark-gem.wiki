@@ -60,7 +60,7 @@ message.deliver
 
 ## Sending a message with open tracking enabled
 
-Notice that we set track_opens field to true, to enable open tracking for this message.
+To enable open tracking for a message, set `track_opens` flag.
 
 ``` ruby
 message = Mail.new do
