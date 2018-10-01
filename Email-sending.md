@@ -84,18 +84,14 @@ message.deliver
 
 ## Sending a message with link tracking enabled
 
-Setting up link tracking is easy. All you need to to is set the message to track links with setting tracking type to: 
+To track visited links for emails you send, make sure to have links in html body, text body or both of the email you plan to send. You need to enable link tracking by setting track_links parameter to one of the following options: `:html_only`, `:text_only`, `:html_and_text` or `:none`. 
 
-* html
-* text
-* html_and_text
-
-This will allow Postmark to track emails in text, html body of your message or both.
+Depending on parameter you set, link tracking will be enabled on plain text body, html body, both or none. Optionally you can also use string values as parameters 'HtmlOnly', 'TextOnly', 'HtmlAndText' or 'None'.
 
 Notice that we set track_links field to :html_and_text, to enable link tracking for both plain text and html parts for this message.
 
 ``` ruby
-message = Mail.new do
+  message = Mail.new do
   from            'sheldon@bigbangtheory.com'
   to              'Leonard Hofstadter <leonard@bigbangtheory.com>'
   subject         'Re: What, to you, is a large crowd?'
