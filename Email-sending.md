@@ -11,141 +11,139 @@ client = Postmark::ApiClient.new(<server token>, http_open_timeout: 15)
 
 ## Deliver a simple message
 
-``` java
+``` ruby
+client.deliver(from: 'sheldon@bigbangtheory.com',
+               to: 'Leonard Hofstadter <leonard@bigbangtheory.com>',
+               subject: 'Re: Come on, Sheldon. It will be fun.',
+               text_body: 'That\'s what you said about the Green Lantern.')
 
-String htmlBody = "<!DOCTYPE html><html><body>" +
-"<p>Hello<a href=\"http://www.google.com\">world</a></p></body></html>";
-        
-// create a simple email message
-Message message = new Message("from@example.com", "john@example.com", "Hello from Postmark!", htmlBody);
-message.setReplyTo("support@example.com");
-
-// Deliver a simple message
-ApiClient client = Postmark.getApiClient(<server token>);
-MessageResponse response = client.deliverMessage(message);
-System.out.println(response.getMessage());
+# => {:to=>"Leonard Hofstadter <leonard@bigbangtheory.com>", :submitted_at=>"2013-05-09T02:45:16.2059023-04:00", :message_id=>"b2b268e3-6a70-xxxx-b897-49c9eb8b1d2e", :error_code=>0, :message=>"OK"}
 ```
 
 ## Sending a message with tag
 
-``` java
-Message message = new Message("from@example.com", "chris@example.com", "Hello from Postmark! with tag", "Hello body");
-message.setTag("testTag");
-client.deliverMessage(message);
+You can categorize outgoing email using the optional :tag property. If you use different tags for the different types of emails your application generates, you will be able to get detailed statistics for them through the Postmark user interface.
+
+``` ruby
+client.deliver(from: 'sheldon@bigbangtheory.com',
+               to: 'Penny <penny@bigbangtheory.com>',
+               subject: 'Re: You cleaned my apartment???',
+               text_body: 'I couldn\'t sleep knowing that just outside my ' \
+                     'bedroom is our living room and just outside our ' \
+                     'living room is that hallway and immediately adjacent ' \
+                     'to that hallway is this!',
+               tag: 'confidential')
+
+# => {:to=>"Penny <penny@bigbangtheory.com>", :submitted_at=>"2013-05-09T03:00:55.4454938-04:00", :message_id=>"34aed4b3-3a95-xxxx-bd1d-88064909cc93", :error_code=>0, :message=>"OK"}
 ```
 
 ## Sending a message with metadata
 
-``` java
-Message message = new Message("from@example.com", "chris@example.com", "Hello from Postmark! with tag", "Hello body");
+``` ruby
+message = Mail.new do
+  from            'leonard@bigbangtheory.com'
+  to              'Dr. Sheldon Cooper <sheldon@bigbangtheory.com>'
+  subject         'Have you seen these pictures of yours?'
+  body            'You look like a real geek!'
+  add_file        '1.jpeg'
+  metadata        {"Example1"=>"value","Example2"=>"value"}
 
-HashMap<String,String> metadata = new HashMap<String, String>();
-metadata.put("test_field1","test_value");
+  delivery_method Mail::Postmark, :api_token => 'your-postmark-api-token'
+end
 
-message.setMetadata(metadata);
-message.addMetadata("test_field2","test_value");
-
-client.deliverMessage(message);
+message.deliver
+# => #<Mail::Message:70185826686240, Multipart: true, Headers: <From: leonard@bigbangtheory.com>, <To: sheldon@bigbangtheory.com>, <Message-ID: ba644cc1-b5b1-4bcb-aaf8-2f290b5aad80>, <Subject: Have you seen these pictures of yours?>, <Content-Type: multipart/mixed; boundary=--==_mimepart_5121f9f1ec653_12c53fd569035ad817726>>
 ```
 
 ## Sending a message with open tracking enabled
 
-``` java
-String htmlBody = "<!DOCTYPE html><html><body>" +
-"<p>Hello<a href=\"http://www.google.com\">world</a></p></body></html>";
+Notice that we set track_opens field to true, to enable open tracking for this message.
 
-Message message = new Message("from@example.com", "chris@example.com", "Hello Postmark!", htmlBody);
-message.setTrackOpens(true);
-client.deliverMessage(message);
+``` ruby
+message = Mail.new do
+  from            'sheldon@bigbangtheory.com'
+  to              'Leonard Hofstadter <leonard@bigbangtheory.com>'
+  subject         'Re: What, to you, is a large crowd?'
+
+  content_type    'text/html; charset=UTF-8'
+  body            '<p>Any group big enough to trample me to death. General ' \
+                  'rule of thumb is 36 adults or 70 children.</p>'
+
+  track_opens     true 
+
+  delivery_method Mail::Postmark, :api_token => 'your-postmark-api-token'
+end
+
+message.deliver
+
+# => #<Mail::Message:70355902117460, Multipart: false, Headers: <From: sheldon@bigbangtheory.com>, <To: leonard@bigbangtheory.com>, <Message-ID: 3a9370a2-6c24-4304-a03c-320a54cc59f7>, <Subject: Re: What, to you, is a large crowd?>, <Content-Type: text/html; charset=UTF-8>>
 ``` 
 
 ## Sending a message with link tracking enabled
 
 Setting up link tracking is easy. All you need to to is set the message to track links with setting tracking type to: 
 
-* Html
-* Text
-* HtmlAndText
+* html
+* text
+* html_and_text
 
 This will allow Postmark to track emails in text, html body of your message or both.
 
-``` java
-Message message = new Message("from@example.com", "chris@example.com", "Hello from Postmark!", htmlBody);
-message.setTrackLinks(Message.TRACK_LINKS.HtmlAndText);
-client.deliverMessage(message);
-``` 
+Notice that we set track_links field to :html_and_text, to enable link tracking for both plain text and html parts for this message.
+
+``` ruby
+message = Mail.new do
+  from            'sheldon@bigbangtheory.com'
+  to              'Leonard Hofstadter <leonard@bigbangtheory.com>'
+  subject         'Re: What, to you, is a large crowd?'
+
+  text_part do
+    body          'Any group big enough to trample me to death. General rule of thumb is 36 adults or 70 children - http://www.example.com.'
+  end
+
+  html_part do
+    content_type  'text/html; charset=UTF-8'
+    body          '<p>Any group big enough to trample me to death. ' \
+                  'General <a href="http://www.example.com">rule of thumb</a> is 36 adults or 70 ' \
+                  'children.</p>'
+  end
+
+  track_links     :html_and_text
+
+  delivery_method Mail::Postmark, :api_token => 'your-postmark-api-token'
+end
+
+message.deliver
+
+# => #<Mail::Message:70355902117460, Multipart: true, Headers: <From: sheldon@bigbangtheory.com>, <To: leonard@bigbangtheory.com>, <Message-ID: 1a1370a1-6c21-4304-a03c-320a54cc59f7>, <Subject: Re: What, to you, is a large crowd?>, <Content-Type: multipart/alternative; boundary=--==_mimepart_58380d6029b17_20543fd48543fa14977a>, <TRACK-LINKS: HtmlAndText>>
 
 ## Sending a message with attachments
 
-In order to send emails with attachments, all you need to do is specify a path where file you plan to attach can be found. Everything else will be handled by the library.
+``` ruby
+message = Mail.new do
+  from            'leonard@bigbangtheory.com'
+  to              'Dr. Sheldon Cooper <sheldon@bigbangtheory.com>'
+  subject         'Have you seen these pictures of yours?'
+  body            'You look like a real geek!'
+  add_file        '1.jpeg'
 
-``` java
-// Deliver message with attachments, parameter is file path
-message = new Message("ibalosh@gmail.com", "natalie@example.com", "Hello from Postmark with attachment", "Hello body");
-message.addAttachment("/Path/To/Your/File/file.pdf");
-client.deliverMessage(message);
+  delivery_method Mail::Postmark, :api_token => 'your-postmark-api-token'
+end
+
+message.attachments['sheldon.jpeg'] = File.read('2.jpeg')
+
+message.deliver
+
+# => #<Mail::Message:70185826686240, Multipart: true, Headers: <From: leonard@bigbangtheory.com>, <To: sheldon@bigbangtheory.com>, <Message-ID: ba644cc1-b5b1-4bcb-aaf8-2f290b5aad80>, <Subject: Have you seen these pictures of yours?>, <Content-Type: multipart/mixed; boundary=--==_mimepart_5121f9f1ec653_12c53fd569035ad817726>>
 ```
 
-If you don't want to use files to add attachments, but rather add attachments on the fly, you could do one of the following.
+You can also make an attachment inline:
 
-If you want to use simple way with adding String content:
+```message.attachments.inline['sheldon.jpeg'] = File.read('2.jpeg')```
 
-``` java
-// Deliver message with attachments, parameter is HashMap of Name, Content and ContentType
-message = new Message("igor@wildbit.com", "chris@example.com", "Hello from Postmark with attachment", "Hello body");
+Then simply use Mail::Part#url method to reference it from your email body.
 
-message.addAttachment("test.txt","text content will go here","application/text");
-client.deliverMessage(message);
-```
-
-If you want to add Byte content:
-
-``` java
-// Deliver message with attachments - from bytes reading file
-File file = new File("/Users/igor/test.pdf");
-byte[] byteContent = new byte[(int) file.length()];
-FileInputStream fis = new FileInputStream(file);
-fis.read(byteContent);
-fis.close();
-        
-message.addAttachment("test.pdf",byteContent,"application/pdf");
-```
-
-Or if you want to have full control of adding attachment:
-
-``` java
-// Deliver message with attachments, parameter is HashMap of Name, Content and ContentType
-message = new Message("igor@wildbit.com", "chris@example.com", "Hello from Postmark with attachment", "Hello body");
-
-HashMap<String,String> attachment = new HashMap<>();
-attachment.put("Name", "filename.txt");
-attachment.put("Content", Base64.getEncoder().encodeToString("test content".getBytes()));
-attachment.put("ContentType", "text");
-
-client.deliverMessage(message);
-```
-
-
-## Sending a message with custom headers
-
-Library allows you to simply specify custom headers which you would like to be sent in your email message.
-Postmark library allows you to specify headers by either passing an Array of all your headers, or by simply adding to your message a key, value pair which identifies your custom header.
-
-Check out the code example, which uses both options to add custom headers.
-
-``` java
-// create email message
-Message message = new Message("from@example.com", "nick@example.com", "Hello from Postmark with custom headers", "Hello body");
-
-// set headers
-ArrayList<Header> headers = new ArrayList<>();
-headers.add(new Header("TEST", "CUSTOM HEADER"));
-message.setHeaders(headers);
-message.addHeader("TEST2", "CUSTOM HEADER2");
-
-// Deliver message with custom headers
-client.deliverMessage(message);
-``` 
+```<p><img src="<%= message.attachments['sheldon.jpeg'].url %>" alt="Dr. Sheldon Cooper"></p>```
 
 ## Sending message to multiple recipients
 
