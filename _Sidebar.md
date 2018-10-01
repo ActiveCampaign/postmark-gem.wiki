@@ -18,6 +18,7 @@
 * [Trigger Inbound Rules](https://github.com/wildbit/postmark-gem/wiki/Trigger-Inbound-Rules)
 * [Parsing Inbound](https://github.com/wildbit/postmark-gem/wiki/Parsing-Inbound)
 * [Using Postmark with Mail library](https://github.com/wildbit/postmark-gem/wiki/Using-Postmark-with-Mail-library)
+* [Accessing Postmark Message ID](https://github.com/wildbit/postmark-gem/wiki/Accessing-Postmark-Message-ID)
 * [Troubleshooting](https://github.com/wildbit/postmark-gem/wiki/Troubleshooting)
 * [Known issues and how to resolve them](https://github.com/wildbit/postmark-gem/wiki/Known-issues-and-how-to-resolve-them)
 
