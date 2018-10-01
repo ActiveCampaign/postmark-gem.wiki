@@ -1,1 +1,7 @@
-Thank you for your interest in the Postmark Ruby gem! We recommend reading the [README](https://github.com/wildbit/postmark-gem/blob/master/README.md) first and then checking out the more detailed Wiki sections relevant to your use of Postmark. You will find the list on the right 👉
+## About Postmark Ruby Library
+
+**Postmark Ruby Library** provides an easy way for you to leverage the full power of the [Postmark API](https://postmarkapp.com/developer).
+
+### Getting Started
+
+If you are new to [Postmark](https://postmarkapp.com/), welcome! You can get started with the latest version of the client on our [Getting Started](https://github.com/wildbit/postmark-java/wiki/Getting-Started) wiki page.
