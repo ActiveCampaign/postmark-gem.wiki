@@ -1,6 +1,6 @@
-## About Postmark Ruby Library
+## About Postmark Ruby library
 
-**Postmark Ruby Library** provides an easy way for you to leverage the full power of the [Postmark API](https://postmarkapp.com/developer).
+**Postmark Ruby library** provides an easy way for you to leverage the full power of the [Postmark API](https://postmarkapp.com/developer).
 
 ### Getting Started
 
