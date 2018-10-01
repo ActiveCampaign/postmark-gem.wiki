@@ -42,31 +42,12 @@ client.messages.lazy.select { |m| DateTime.parse(m[:received_at]).day.even? }.fi
 
 List processed messages.
 
-``` java
-// inbound messages
-InboundMessages inboundMessages = client.getInboundMessages(Parameters.init().build("count", 6).build("offset", 0));
-messageId = inboundMessages.getInboundMessages().get(0).getMessageId();
-System.out.println(inboundMessages.getInboundMessages().get(0).getDate());
+``` ruby
+client.get_messages(count: 1, offset: 0, inbound: true)
 ```
 
 List single processed message details.
 
-``` java
-// inbound message details
-InboundMessageDetails inboundMessageDetails = client.getInboundMessageDetails(messageId);
-System.out.println(inboundMessageDetails.getHeaders());
-```
-
-Retry failed inbound message.
-
-``` java
-// retry inbound message
-String response = client.retryFailedInboundMessage(messageId);
-```
-
-Bypass inbound message.
-
-``` java
-// bypass inbound message
-String response = client.bypassInboundMessage(messageId);
+``` ruby
+client.get_message('41f03342-xxxx-xxxx-xxxx-558caedb5e82', inbound: true)
 ```
