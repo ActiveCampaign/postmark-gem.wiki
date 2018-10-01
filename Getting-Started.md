@@ -1,4 +1,4 @@
-Getting started with [Postmark](https://postmarkapp.com/) is very easy. In order to start using the full potential of Postmark API, you will need to:
+Getting started with [Postmark](https://postmarkapp.com/) is very easy. In order to start using the full potential of Postmark Ruby Gem, you will need to:
 
 * [Signup for a new account](https://account.postmarkapp.com/sign_up)
 * Retrieve a **Server API token**, from one of the servers you created in your account
