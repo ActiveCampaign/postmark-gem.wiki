@@ -8,7 +8,7 @@ server_token = 'xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx'
 client = Postmark::ApiClient.new(server_token)
 ```
 
-**Listing outbound statistics**
+**Get outbound statistics**
 
 Retrieve the total number of Sent, Opened, Bounced, etc emails for the time period.
 
@@ -18,99 +18,40 @@ client.get_stats_totals(tag: 'welcome', fromdate: '2015-09-01', todate: '2015-09
 # => {  :sent=>5234,  :bounced=>35 ... }
 ```
 
-List sent email statistics.
+### Get stats counts
 
-``` java
-// stats sent
-OutboundSendStats statsSent = client.getOutboundSendStats(Parameters.init().build("fromDate", lastYear));
-System.out.println(statsSent.getDays());
+The `#get_stats_counts` method takes two arguments:
+  * symbol for the kind of stat to get: `:sends`, `:bounces`, `:spam`, `:tracked`, and `:opens`
+  * optional hash for arguments: `:tag`, `:fromdate`, `:todate`, and `:type`
+
+``` ruby
+client.get_stats_counts(:sends, fromdate: '2015-09-15')
+
+{
+  :days => [
+    {:date => "2015-09-15", :sent => 9 }, 
+    {:date => "2015-09-16", :sent => 3 }, 
+    {:date => "2015-09-17", :sent => 7 }, 
+    {:date => "2015-09-18", :sent => 1 }
+  ], 
+  :sent => 20
+}
 ```
 
-List bounced email statistics.
+The `:type` argument can be used when getting `:opens` stats to get specific opens stats:
+  * `:platforms` - Break down opens by desktop, mobile, or webmail.
+  * `:emailclients` - Break down opens by email clients.
+  * `:readtimes` - Break down opens by how long emails were read.
 
-``` java
-// stats bounce
-OutboundBounceStats statsBounce = client.getOutboundBounceStats(Parameters.init().build("fromDate", lastYear));
-System.out.println(statsBounce.getDays());
-```
+``` ruby
+client.get_stats_counts(:opens, fromdate: '2015-09-15', type: :emailclients)
 
-List spam email statistics.
-
-``` java
-// stats spam
-OutboundSpamStats statsSpam = client.getOutboundSpamStats(Parameters.init().build("fromDate", lastYear));
-System.out.println(statsSpam.getDays());
-```
-
-List clicked email statistics.
-
-``` java
-// stats tracked
-OutboundTrackedStats statsTracked = client.getOutboundTrackedStats(Parameters.init().build("fromDate", lastYear));
-System.out.println(statsTracked.getDays());
-```
-
-List opened email statistics.
-
-``` java
-// stats opens
-OutboundOpenStats statsOpens = client.getOutboundOpenStats(Parameters.init().build("fromDate", lastYear));
-System.out.println(statsOpens.getDays());
-```
-
-List opened platforms email statistics.
-
-``` java
-// stats open platforms
-OutboundOpenPlatformStats statsOpenPlatoforms = client.getOutboundOpenPlatformStats(Parameters.init().build("fromDate", lastYear));
-System.out.println(statsOpenPlatoforms.getDays());
-```
-
-List email open clients statistics.
-
-``` java
-// stats open clients
-HashMap statsOpenClient = client.getOutboundOpenClientStats(Parameters.init().build("fromDate", lastYear));
-System.out.println(statsOpenClient.get("Days"));
-```
-
-List email open read time statistics.
-
-``` java
-// stats open read times
-HashMap statsOpenReadTimes = client.getOutboundOpenReadTimes(Parameters.init().build("fromDate", lastYear));
-System.out.println(statsOpenReadTimes.get("Days"));
-```
-
-List email click detailed statistics.
-
-``` java
-// stats clicks
-OutboundClickStats statsClicks = client.getOutboundClickStats(Parameters.init().build("fromDate", lastYear));
-System.out.println(statsClicks.getDays().get(0).getClicks());
-```
-
-List email click browser usage statistics.
-
-``` java
-// stats clicks
-HashMap statsClicksBrowserUsage = client.getOutboundClickBrowsersStats(Parameters.init().build("fromDate", lastYear));
-System.out.println(statsClicksBrowserUsage.get("Days"));
-```
-
-List email click platform statistics.
-
-``` java
-// stats platform
-OutboundClickPlatformStats statsClicksPlatform = client.getOutboundClickPlatformStats(Parameters.init().build("fromDate", lastYear));
-System.out.println(statsClicksPlatform.getDays());
-```
-
-List email click location statistics.
-
-``` java
-// stats click location
-System.out.println("STATS CLICKS LOCATION");
-OutboundClickLocationStats statsClicksLocation = client.getOutboundClickLocationStats(Parameters.init().build("fromDate", lastYear));
-System.out.println(statsClicksLocation.getDays());
+{
+  :days => [
+    {:date => "2015-09-15", :gmail => 3 }, 
+    {:date => "2015-09-16", :gmail => 1 }, 
+    {:date => "2015-09-17", :gmail => 5 }
+  ], 
+  :gmail => 9
+}
 ```
