@@ -11,45 +11,72 @@ You can easily list and manage all sender signatures within your account.
 **List sender signatures**
 
 ``` ruby
-// list sender signatures
-Signatures senders = client.getSenderSignatures(Parameters.init().build("count",6).build("offset",0));
-Integer senderId = senders.getSenderSignatures().get(0).getId();
+client.get_signatures(offset: 0, count: 30)
+
+# => [{:domain=>"wildbit.com", :email_address=>"info@wildbit.com", :reply_to_email_address=>"", :name=>"Wildbit", :confirmed=>true, :id=>2}]
+```
+
+Get a signatures enumerator:
+
+``` ruby
+client.signatures.map { |s| s[:id] }
+# => [2]
+
+client.signatures.lazy.select { |s| s[:domain] == 'wildbit.com' }.first(2)
+# => [{:domain=>"wildbit.com", :email_address=>"info@wildbit.com", :reply_to_email_address=>"", :name=>"Wildbit", :confirmed=>true, :id=>2}]
+
+client.signatures.size # Lazily evaluated on Ruby 2.0.0 and above, not supported on legacy Ruby versions
+# => 1
+
+client.signatures.count # Calculates a count through iteration
+# => 1
 ```
 
 **Retrieve sender signature details**
 
-``` java
-// list sender signature details
-SignatureDetails senderDetails = client.getSenderSignatureDetails(senderId);
-System.out.println(senderDetails.getConfirmed());
+``` ruby
+clieng.get_sender(1)
+# => {:domain=>"wildbit.com", :email_address=>"support@postmarkapp.com", ... }
 ```
 
 **Create a new sender signature**
 
 ``` ruby
-SignatureToCreate signature = new SignatureToCreate();
-signature.setFromEmail("from@example.com");
-signature.setName("John Smith");
-signature.setReplyToEmail("reply@example.com");
+client.create_sender(name: 'Postmark', from_email: 'support@postmarkapp.com')
 
-// create sender signature
-SignatureDetails senderDetails = client.createSenderSignature(signature);
-Integer senderId = senderDetails.getId();
+# => {:domain=>"postmarkapp.com", :email_address=>"support@postmarkapp.com", :reply_to_email_address=>"", :name=>"Postmark", :confirmed=>false, ..., :id=>1}
 ```
 
 **Update sender signature**
 
 ``` ruby
-SignatureToCreate signature = new SignatureToCreate();
-signature.setName("Matt Smith");
+client.update_sender(1, name: 'Postmarkapp')
 
-// update sender signature
-SignatureDetails senderDetails = client.setSenderSignature(senderId, signature);
+# => {:domain=>"wildbit.com", :email_address=>"support@postmarkapp.com", :reply_to_email_address=>"", :name=>"Postmarkapp", :confirmed=>false, ..., :id=>1}
 ```
 
 **Delete existing sender signature**
 
 ``` ruby
-// delete sender signature
-String response = client.deleteSenderSignature(senderId);
+client.delete_signature(1)
+
+# => {:error_code=>0, :message=>"Signature support@postmarkapp.com removed."}
+```
+
+**Resend confirmation email**
+
+[Re-send](https://postmarkapp.com/developer/api/signatures-api#resend-confirmation) confirmation email for a signature:
+
+``` ruby
+client.resend_sender_confirmation(1)
+
+# => {:error_code=>0, :message=>"Confirmation email for Sender Signature support@postmarkapp.com was re-sent."} 
+```
+
+**Request new Sender DKIM**
+
+``` ruby
+client.request_new_sender_dkim(1)
+
+# => {:dkim_text_value => '', ...}
 ```
