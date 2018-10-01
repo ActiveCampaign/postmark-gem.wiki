@@ -1,13 +1,14 @@
 For these API requests you will need to use a account API token. 
 Once you obtain it, you will need to use account API client.
 
-``` java
-AccountApiClient client = Postmark.getAccountApiClient(<account token>);
+``` ruby
+account_token = 'xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx'
+client = Postmark::AccountApiClient.new(account_token, secure: true)
 ```
 
 Get server by ID
 
-``` java
+``` ruby
 // get server id from list of servers
 Integer serverId = client.getServers(Parameters.init().build("count", 5).build("offset", 0)).getServers().get(0).getId();
 
