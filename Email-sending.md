@@ -48,7 +48,7 @@ message = Mail.new do
   add_file        '1.jpeg'
   metadata        {"Example1"=>"value","Example2"=>"value"}
 
-  delivery_method Mail::Postmark, :api_token => 'your-postmark-api-token'
+  delivery_method Mail::Postmark, :api_token => 'server token'
 end
 
 message.deliver
@@ -71,7 +71,7 @@ message = Mail.new do
 
   track_opens     true 
 
-  delivery_method Mail::Postmark, :api_token => 'your-postmark-api-token'
+  delivery_method Mail::Postmark, :api_token => 'server token'
 end
 
 message.deliver
@@ -110,7 +110,7 @@ message = Mail.new do
 
   track_links     :html_and_text
 
-  delivery_method Mail::Postmark, :api_token => 'your-postmark-api-token'
+  delivery_method Mail::Postmark, :api_token => 'server token'
 end
 
 message.deliver
@@ -127,7 +127,7 @@ message = Mail.new do
   body            'You look like a real geek!'
   add_file        '1.jpeg'
 
-  delivery_method Mail::Postmark, :api_token => 'your-postmark-api-token'
+  delivery_method Mail::Postmark, :api_token => 'server token'
 end
 
 message.attachments['sheldon.jpeg'] = File.read('2.jpeg')
