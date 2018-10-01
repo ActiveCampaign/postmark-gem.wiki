@@ -1,43 +1,49 @@
 For these API requests you will need to use a server API token. 
 Once you obtain it, you will need to use server API client.
 
-``` java
-ApiClient client = Postmark.getApiClient(<server token>);
+``` ruby
+server_token = 'xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx'
+client = Postmark::ApiClient.new(server_token)
 ```
 
+**Create new trigger**
 
-Create tag matcher
+``` ruby
+api_client.create_trigger(:tags, :match_name => "my-tag", :track_opens => true)
 
-``` java
-TagMatcher matcher = new TagMatcher();
-matcher.setMatchName("taginoDva2322haha");
-matcher.setTrackOpens(true);
-matcher = client.createTriggerTag(matcher);
-Integer tagId = matcher.getId();
-``` 
+# => {:id=>42, :match_name=>"my-tag", :track_opens=>true}
+```
 
-Get tag matcher details
+**Get tag trigger details**
 
-``` java
-matcher = client.getTriggerTag(tagId);
-System.out.println(matcher.getMatchName());
-``` 
+``` ruby
+api_client.get_trigger(:tags, 42)
 
-Update tag matcher
-``` java
-matcher.setTrackOpens(false);
-matcher = client.setTriggerTag(tagId, matcher);
-``` 
+# => {:id=>42, :match_name=>"my-tag", :track_opens=>true} 
+```
 
-Delete tag matcher
+To [update a trigger by ID](http://developer.postmarkapp.com/developer-triggers.html#update-trigger-tag), use `#update_trigger` method.
 
-``` java
-String response = client.deleteTriggerTag(tagId);
-``` 
+**Update existing trigger**
 
-List tag matchers
+``` ruby
+api_client.update_trigger(:tags, 42, :match_name => "my-tag-renamed", :track_opens => true)
 
-``` java
-TagMatchers matchers = client.getTriggerTags(Parameters.init().build("count",1).build("offset",0));
-System.out.println(matchers.getTags().get(0).getId());
-``` 
+# => {:id=>42, :match_name=>"my-tag-renamed", :track_opens=>true}
+```
+
+**Remove existing trigger**
+
+``` ruby
+api_client.delete_trigger(:tags, 42)
+
+# => {:error_code=>0, :message=>"Tag 42 removed."} 
+```
+
+**List all triggers**
+
+``` ruby
+api_client.triggers(:tags).take(20)
+
+# => [{:id=>42, :match_name=>"my-tag-renamed", :track_opens=>true}]
+```
