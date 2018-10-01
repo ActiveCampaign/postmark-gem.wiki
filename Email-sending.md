@@ -1,6 +1,6 @@
 With [Postmark](https://postmarkapp.com/) you can send email super easy. Before diving into this chapter, make sure you have checked out our [getting started page](https://github.com/wildbit/postmark-gem/wiki/Getting-Started).
 
-To send a simple email, all you need is to create a mail message object, retrieve Postmark API client and send the message. You can validate the message by validating result of MessageResponse class.
+To send a simple email, all you need to do is create Postmark API client and send a mail message.
 
 For these API requests you will need to use a server API token. 
 Once you obtain it, you will need to use server API client.
