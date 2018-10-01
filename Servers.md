@@ -16,32 +16,33 @@ client.get_server(1)
 
 Create server
 
-``` java
-server = new Server();
-server.setName("NewServerName");
-
-// create server
-server = client.createServer(server);
+``` ruby
+client.create_server({
+  "Name": "Staging Testing",
+  "Color": "red",
+  "SmtpApiActivated": true,
+  "RawEmailEnabled": false
+})
 ``` 
 
 Update server
 
-``` java
-server = new Server();
-server.setName("CompletelyNewName");
-
-// set server
-server = client.setServer(serverId, server);
+``` ruby
+client.update_server(1, {
+  "Name": "Staging Testing",
+  "Color": "red",
+  "SmtpApiActivated": true,
+  "RawEmailEnabled": false
+})
 ``` 
 
 Get list of servers
 
-``` java
-Servers servers = client.getServers(Parameters.init().build("count", 5).build("offset", 0));
-System.out.println(servers.getServers().get(0).getColor());
+``` ruby
+client.get_servers(count: 1, offset:0)
 ``` 
 Delete a server
 
-``` java
-String response = client.deleteServer(serverId);
+``` ruby
+client.delete_server(1)
 ``` 
