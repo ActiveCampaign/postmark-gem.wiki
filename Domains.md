@@ -3,80 +3,78 @@ With API client you can easily manage all your account domains. Check out the ex
 For these API requests you will need to use a account API token. 
 Once you obtain it, you will need to use account API client.
 
-``` java
-AccountApiClient client = Postmark.getAccountApiClient(<account token>);
+``` ruby
+account_token = 'xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx'
+client = Postmark::AccountApiClient.new(account_token, secure: true)
 ```
 
-``` java 
-// list domains
-Domains domains = client.getDomains(Parameters.init().build("count",6).build("offset",0));
-System.out.println(domains.getDomains().get(5).getName());
+**List domains**
+
+``` ruby
+client.get_domains(offset: 0, count: 30)
+
+# => [{"name": "wildbit.com", "spf_verified": true, "dkim_verified": true, "weak_dkim": false, "return_path_domain_verified": false, "id": 3 }]
 ```
 
-Retrieve single domain details.
+To retrieve domains enumerator:
 
-``` java 
-// get domain details
-Integer domainId = domains.getDomains().get(5).getId();
-DomainDetails domainDetails = client.getDomainDetails(domainId);
-System.out.println(domainDetails.getDkimPendingHost());
+``` ruby
+client.domains.map { |s| s[:id] }
+# => [2]
+
+client.domains.lazy.select { |s| s[:name] == 'wildbit.com' }.first(2)
+
+# => [{"name": "wildbit.com", "spf_verified": true, "dkim_verified": true, "weak_dkim": false, "return_path_domain_verified": false, "id": 3 }]
+
+client.domains.size # Lazily evaluated on Ruby 2.0.0 and above, not supported on legacy Ruby versions
+# => 1
+
+client.domains.count # Calculates a count through iteration
+# => 1
 ```
 
-Create a new domain.
+**Retrieve single domain details**
 
-``` java 
-// create domain
-Domain domain = new Domain();
-domain.setName("account.example.com");
-DomainDetails domainDetails = client.createDomain(domain);
-Integer domainId = domainDetails.getId();
+``` ruby
+cliend.get_domain(1)
 ```
 
-Update existing domain details.
+**Create a new domain**
 
-``` java 
-DomainDetails domainDetails = new DomainDetails();
-domainDetails.setReturnPathDomain("rp.account.example.com");
+``` ruby 
+client.create_domain(name: 'postmarkapp.com', return_path_domain: 'return.postmarkapp.com')
 
-// update domain
-domainDetails = client.setDomain(domainId, domainDetails);
-System.out.println(domainDetails.getReturnPathDomain());
+# => {"name": "postmarkapp.com", return_path_domain:"return.postmarkapp.com", "spf_verified": false, "spf_host": "postmarkapp.com", "spf_text_value": "v=spf1 a mx include:spf.mtasv.net ~all", "dkimverified": false, ..., "id": 1}
 ```
 
-Trigger SPF verification for your domain
+**Update existing domain details**
 
-``` java 
-// verify spf
-String response = client.verifyDomainSPF(domainId);
-System.out.println(response);
+``` ruby
+client.update_domain(1, return_path_domain: 'updated-return.postmarkapp.com')
+
+# => {"name": "postmarkapp.com", return_path_domain:"updated-return.postmarkapp.com", "spf_verified": false, "spf_host": "postmarkapp.com", "spf_text_value": "v=spf1 a mx include:spf.mtasv.net ~all", "dkimverified": false, ..., "id": 1}
 ```
 
-Trigger DKIM verification for your domain
+**Trigger SPF verification for your domain**
 
-``` java 
-// verify spf
-String response = client.verifyDomainDKIM(domainId);
-System.out.println(response);
+``` ruby 
+client.verified_domain_spf?(1345)
+
+# => true
 ```
 
-Trigger Return Path verification for your domain
+**Trigger rotation of domain DKIM key**
 
-``` java 
-// verify spf
-String response = client.verifyDomainReturnPath(domainId);
-System.out.println(response);
+``` ruby
+client.rotate_domain_dkim(1)
+
+# => {:dkim_text_value => '', ...}
 ```
 
-Trigger rotation of domain DKIM key.
+**Delete one of existing domains**
 
-``` java 
-// rotate dkim
-String response = client.rotateDomainDKIM(domainId);
-```
+``` ruby 
+client.delete_domain(1)
 
-Delete one of existing domains.
-
-``` java 
-// delete domain
-String response = client.deleteDomain(domainId);
+# => {:error_code=>0, :message=>"Domain postmarkapp.com removed."}
 ```
