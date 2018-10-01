@@ -127,7 +127,6 @@ message = Mail.new do
   to              'Dr. Sheldon Cooper <sheldon@bigbangtheory.com>'
   subject         'Have you seen these pictures of yours?'
   body            'You look like a real geek!'
-  add_file        '1.jpeg'
 
   delivery_method Mail::Postmark, :api_token => 'server token'
 end
@@ -146,6 +145,26 @@ You can also make an attachment inline:
 Then simply use Mail::Part#url method to reference it from your email body.
 
 ```<p><img src="<%= message.attachments['sheldon.jpeg'].url %>" alt="Dr. Sheldon Cooper"></p>```
+
+For inline attachments it is possible to specify content IDs via the content_id attribute.
+
+``` ruby
+client.deliver(from: 'leonard@bigbangtheory.com',
+               to: 'Dr. Sheldon Cooper <sheldon@bigbangtheory.com>',
+               subject: 'Have you seen these pictures of yours?',
+               text_body: 'You look like a real geek!',
+               html_body: '<p>You look like a real geek!</p><center><img src="cid:42"></center>',
+               attachments: [File.open('1.jpeg'),
+                             {name: 'sheldon.jpeg',
+                              content: [File.read('2.jpeg')].pack('m'),
+                              content_type: 'image/jpeg'},
+                             {name: 'logo.png',
+                              content: [File.read('1.png')].pack('m'),
+                              content_type: 'image/png',
+                              content_id: 'cid:42'}])
+
+# => {:to=>"Dr. Sheldon Cooper <sheldon@bigbangtheory.com>", :submitted_at=>"2013-05-09T02:56:12.2828813-04:00", :message_id=>"8ec0d283-8b93-xxxx-9d65-241d1777cf0f", :error_code=>0, :message=>"OK"}
+```
 
 ## Sending a multipart message
 
