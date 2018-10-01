@@ -3,30 +3,28 @@ Inbound rules allow you to filter out email which is going to be processed. If i
 For these API requests you will need to use a server API token. 
 Once you obtain it, you will need to use server API client.
 
-``` java
-ApiClient client = Postmark.getApiClient(<server token>);
+``` ruby
+server_token = 'xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx'
+client = Postmark::ApiClient.new(server_token)
 ```
 
+**Create new trigger**
 
-Create an inbound rule.
-
-``` java
-// create inbound rule
-InboundRuleResponse rule = client.createInboundRule("igor@example.com");
-Integer ruleId = rule.getId();
+``` ruby
+api_client.create_trigger(:inbound_rules, :rule => "example.com")
+# => {:rule=>"example.com", :id=>43}
 ```
 
-List all inbound rules.
+**Remove existing trigger**
 
-``` java
-// list inbound rules
-InboundRules rules = client.getInboundRules(Parameters.init().build("offset",0).build("count",4));
-System.out.println(rules.getInboundRules().get(0).getRule());
+``` ruby
+api_client.delete_trigger(:inbound_rules, 42)
+# => {:error_code=>0, :message=>"Rule someone@example.com removed."}
 ```
+**List all existing trigger**
 
-Delete an inbound rule.
+``` ruby
+api_client.triggers(:inbound_rules).take(3)
 
-``` java
-// delete inbound rule
-String response = client.deleteInboundRule(ruleId);
+# => [{:rule=>"example.com", :id=>43}]
 ```
