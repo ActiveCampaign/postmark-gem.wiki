@@ -17,7 +17,7 @@ stats = client.delivery_stats
 # => {:inactive_mails=>1, :bounces=>[{:name=>"All", :count=>3}, {:type=>"HardBounce", :name=>"Hard bounce", :count=>2}, {:type=>"Transient", :name=>"Message delayed", :count=>1}]}
 ``` 
 
-To list all bounces in your account for specific server:
+To list all bounces in your account for specific server use get_bounces feature. Use :count and :offset parameters to control pagination.
 
 ``` ruby
 # retrieve a list of bounces
