@@ -39,6 +39,9 @@ client.deliver(from: 'sheldon@bigbangtheory.com',
 
 ## Sending a message with metadata
 
+
+To send metadata for emails you send, all you need to do is provide metadata for your messages in form of hash map. Metadata can provide even better and more advanced filtering and categorizing of your messages.
+
 ``` ruby
 message = Mail.new do
   from            'leonard@bigbangtheory.com'
