@@ -18,7 +18,7 @@ client.get_stats_totals(tag: 'welcome', fromdate: '2015-09-01', todate: '2015-09
 # => {  :sent=>5234,  :bounced=>35 ... }
 ```
 
-### Get stats counts
+**Get stats counts**
 
 The `#get_stats_counts` method takes two arguments:
   * symbol for the kind of stat to get: `:sends`, `:bounces`, `:spam`, `:tracked`, and `:opens`
