@@ -145,63 +145,67 @@ Then simply use Mail::Part#url method to reference it from your email body.
 
 ```<p><img src="<%= message.attachments['sheldon.jpeg'].url %>" alt="Dr. Sheldon Cooper"></p>```
 
-## Sending message to multiple recipients
+## Sending a multipart message
 
-Posmark Java library allows you to specify in detail to which recipients you want to send emails. It allows you to specify recipient type (To:, Cc:, Bcc:) , and to specify full name or recipients too. Let's checkout some examples how to set them up.
+``` ruby
+client.deliver(from: 'sheldon@bigbangtheory.com',
+               to: 'Leonard Hofstadter <leonard@bigbangtheory.com>',
+               subject: 'Re: Anything Can Happen Thursday',
+               text_body: 'Apparently the news didn\'t reach my digestive ' \
+                          'system, which when startled has it\'s own version ' \
+                          'of "Anything Can Happen Thursday"',
+               html_body: '<p>Apparently the news didn&rsquo;t reach my ' \
+                          'digestive system, which when startled has ' \
+                          'it&rsquo;s own version of &ldquo;Anything Can '\
+                          'Happen Thursday&rdquo;</p>')
 
-Sending email to recipients with full names included with email address:
-
-``` java
-// create email message
-Message message = new Message("from@example.com", "andrew@example.com", "Hello from Postmark!", "Hello body");
-
-// set recipients with full name by using Hash Maps
-HashMap<String, String> to = new HashMap<>();
-to.put("John Smith", "john@example.com");
-to.put("Milan Gornik", "milan@example.com");
-
-HashMap<String, String> cc = new HashMap<>();
-cc.put("Andrew Teken", "andrew@example.com");
-
-message.setTo(to);
-message.setCc(cc);
-
-// Deliver message with full name recipients
-client.deliverMessage(message);
+# => {:to=>"Leonard Hofstadter <leonard@bigbangtheory.com>", :submitted_at=>"2013-05-09T02:58:00.089828-04:00", :message_id=>"bc973458-1315-xxxx-b295-6aa0a2b631ac", :error_code=>0, :message=>"OK"}
 ``` 
 
-Sending email to array of recipient email addresses.
+## Sending to multiple recipients
 
-``` java
-// create email message
-Message message = new Message("from@example.com", "andrew@example.com", "Hello from Postmark!", "Hello body");
+You can pass multiple recipient addresses in the :to field and the optional :cc and :bcc fields. Note that Postmark has a limit of 50 recipients per message in total. You need to take care not to exceed that limit. Otherwise, you will get an error.
 
-// set a simple list of recipients
-ArrayList<String> to = new ArrayList<>();
-to.add("derek@example.com");
-to.add("matt@example.com");
 
-message.setTo(to);
+``` ruby
+client.deliver(from: 'sheldon@bigbangtheory.com',
+               to: ['Leonard Hofstadter <leonard@bigbangtheory.com>',
+                    'Penny <penny@bigbangtheory.com>'],
+               cc: ['Dr. Koothrappali <raj@bigbangtheory.com>'],
+               bcc: 'secretsheldonstorage@bigbangtheory.com',
+               subject: 'Re: Come on, Sheldon. It will be fun.',
+               text_body: 'That\'s what you said about the Green Lantern ' \
+                          'movie. You were 114 minutes of wrong.')
 
-// Deliver message with array of recipients
-client.deliverMessage(message);
-
-``` 
+# => {:to=>"Leonard Hofstadter <leonard@bigbangtheory.com>, Penny <penny@bigbangtheory.com>", :submitted_at=>"2013-05-09T05:04:16.3247488-04:00", :message_id=>"d647c5d6-xxxx-466d-9411-557dcd5c2297", :error_code=>0, :message=>"OK"}
+```
 
 ## Deliver email in batches
 
 Sometimes you would like to send many emails at once. Postmark allows you to do that by sending array of emails in batches. In order to do that, check out the following code example:
 
-``` java
+``` ruby
 
-// create array of email messages
-ArrayList<Message> messages = new ArrayList<>();
-messages.add(new Message("from@example.com", "milan@example.com", "Hello from Postmark!", "Hello body"));
-messages.add(new Message("from@example.com", "artem@example.com", "Hello from Postmark again!", "Hello body"));
+messages = []
 
-// Deliver messages by batch
-ArrayList<MessageResponse> responses = client.deliverMessage(messages);
-``` 
+messages << {from: 'sheldon@bigbangtheory.com',
+             to: 'Leonard Hofstadter <leonard@bigbangtheory.com>',
+             subject: 'Re: Come on, Sheldon. It will be fun.',
+             text_body: 'That\'s what you said about the Green Lantern ' \
+                        'movie. You were 114 minutes of wrong.'}
+
+messages << {from: 'sheldon@bigbangtheory.com',
+             to: 'Penny <penny@bigbangtheory.com>',
+             subject: 'Re: You cleaned my apartment???',
+             text_body: 'I couldn\'t sleep knowing that just outside my ' \
+                        'bedroom is our living room and just outside our ' \
+                        'living room is that hallway and immediately ' \
+                        'adjacent to that hallway is this!',
+             tag: 'confidential'}
+
+client.deliver_in_batches(messages)
+
+# => [{:to=>"Leonard Hofstadter <leonard@bigbangtheory.com>", :submitted_at=>"2013-05-09T05:19:16.3361118-04:00", :message_id=>"247e43a9-6b0d-4914-a87f-7b74bf76b5cb", :error_code=>0, :message=>"OK"}, {:to=>"Penny <penny@bigbangtheory.com>", :submitted_at=>"2013-05-09T05:19:16.3517099-04:00", :message_id=>"26467642-f169-4da8-87a8-b89154067dfb", :error_code=>0, :message=>"OK"}]``` 
 
 
 
