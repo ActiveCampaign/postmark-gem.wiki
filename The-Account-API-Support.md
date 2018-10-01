@@ -83,53 +83,5 @@ client.request_new_sender_dkim(1)
 client.delete_signature(1)
 # => {:error_code=>0, :message=>"Signature support@postmarkapp.com removed."}
 ```
-### Managing Domains
 
 
-### Managing Servers
-
-You can automatically scale your architecture by exploiting the Servers API. Start with [loading a list](https://postmarkapp.com/developer/api/servers-api#list-servers) of your first 10 servers:
-
-``` ruby
-client.get_servers(count: 10)
-# => [{:id=>1, :name=>"postmark", :api_tokens=>[...], :color=>"blue", :smtp_api_activated=>false, :raw_email_enabled=>false, :inbound_address=>"...", :inbound_hook_url=>"", :bounce_hook_url=>"", :inbound_domain=>"", :inbound_hash=>"..."}] 
-```
-
-You can also access the full servers list using a handy enumerator:
-
-``` ruby
-client.servers.take(3).map { |s| s[:id] }
-# => [1]
-```
-
-[Create new](https://postmarkapp.com/developer/api/servers-api#create-server) servers:
-
-``` ruby
-client.create_server(name: 'Server', color: 'red')
-# => {:id=>2, :name=>"Server", :api_tokens=>[...], :server_link=>"...", :color=>"red", :smtp_api_activated=>false, :raw_email_enabled=>false, :inbound_address=>"...", :inbound_hook_url=>"", :bounce_hook_url=>"", :inbound_domain=>"", :inbound_hash=>"..."}
-```
-
-[Get info](https://postmarkapp.com/developer/api/servers-api#get-server) of an existing server:
-
-``` ruby
-client.get_server(2)
-# => {:id=>2, :name=>"Server", ... }
-```
-
-[Update info](https://postmarkapp.com/developer/api/servers-api#edit-server) for an existing server:
-
-``` ruby
-client.update_server(2, name: 'Server 2')
-# => {:id=>2, :name=>'Server 2',...}
-```
-
-[Delete](https://postmarkapp.com/developer/api/servers-api#delete-server) a server:
-
-``` ruby
-client.delete_server(2)
-# => {:error_code=>0, :message=>"Server Server 2 removed."}
-```
-
-### Additional Information
-
-For additional documentation, please refer to the [API docs](https://postmarkapp.com/developer/api/overview). If you feel lost, feel free to mail us at [support@postmarkapp.com](mailto:support@postmarkapp.com).
