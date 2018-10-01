@@ -84,20 +84,16 @@ client.delete_template('template_alias')
 
 **Validate template**
 
-``` java
-TemplateToValidate templateToValidate = new TemplateToValidate();
-templateToValidate.setSubject("{{#company}}{{name}}{{/company}} {{subjectHeadline}}");
-templateToValidate.setHtmlBody("{{#company}}{{name}}{{/company}} {{subjectHeadline}}");
-templateToValidate.setTextBody("{{#company}}{{phone}}{{/company}}{{#each person}} {{name}} {{/each}}");
+We also have an API endpoint to validate an example template provided and also provide an example structure for the template model to provide when sending with this template. Full information about this endpoint can be found at the [Postmark API docs](https://postmarkapp.com/developer/api/templates-api#delete-template).
 
-// set model as HashMap
-HashMap renderModel = new HashMap<String, Object>();
-renderModel.put("userName", "bobby joe");
-templateToValidate.setTestRenderModel(renderModel);
+``` ruby
+client.validate_template(html_body: '<html><body>Welcome to {{product}}, {{name}}!</body></html>')
 
-// validate template
-TemplateValidation validation = client.validateTemplate(templateToValidate);
-System.out.println(validation.getHtmlBody().getContentIsValid());
+# => {:all_content_is_valid=>true, :html_body=>{:content_is_valid=>true, :validation_errors=>[], :rendered_content=>"<html><head></head><body>Welcome to product_Value, name_Value!</body></html>"}, :text_body=>nil, :subject=>nil, :suggested_template_model=>{"product"=>"product_Value", "name"=>"name_Value"}}
+
+client.validate_template(subject: '{{#each}}')
+
+# => {:all_content_is_valid=>false, :html_body=>nil, :text_body=>nil, :subject=>{:content_is_valid=>false, :validation_errors=>[{:message=>"The 'each' block being opened requires a model path to be specified in the form '{#each <name>}'.", :line=>1, :character_position=>1}], :rendered_content=>nil}, :suggested_template_model=>nil}
 ```
 
 **Send email with template**
