@@ -60,27 +60,18 @@ message.deliver
 
 ## Sending a message with open tracking enabled
 
-To enable open tracking for a message, set `track_opens` flag.
+Simply pass an HTML document as html_body parameter to `#deliver`. You can also enable open tracking by setting `track_opens` to `true`.
 
 ``` ruby
-message = Mail.new do
-  from            'sheldon@bigbangtheory.com'
-  to              'Leonard Hofstadter <leonard@bigbangtheory.com>'
-  subject         'Re: What, to you, is a large crowd?'
-
-  content_type    'text/html; charset=UTF-8'
-  body            '<p>Any group big enough to trample me to death. General ' \
-                  'rule of thumb is 36 adults or 70 children.</p>'
-
-  track_opens     true 
-
-  delivery_method Mail::Postmark, :api_token => 'server token'
-end
-
-message.deliver
-
-# => #<Mail::Message:70355902117460, Multipart: false, Headers: <From: sheldon@bigbangtheory.com>, <To: leonard@bigbangtheory.com>, <Message-ID: 3a9370a2-6c24-4304-a03c-320a54cc59f7>, <Subject: Re: What, to you, is a large crowd?>, <Content-Type: text/html; charset=UTF-8>>
-``` 
+client.deliver(from: 'sheldon@bigbangtheory.com',
+               to: 'Leonard Hofstadter <leonard@bigbangtheory.com>',
+               subject: 'Re: What, to you, is a large crowd?',
+               html_body: '<p>Any group big enough to trample me to death. ' \
+                          'General rule of thumb is 36 adults or 70 ' \
+                          'children.</p>',
+               track_opens: true)
+# => {:to=>"Leonard Hofstadter <leonard@bigbangtheory.com>", :submitted_at=>"2013-05-09T02:51:08.8789433-04:00", :message_id=>"75c28987-564e-xxxx-b6eb-e8071873ac06", :error_code=>0, :message=>"OK"}
+```
 
 ## Sending a message with link tracking enabled
 
