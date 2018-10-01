@@ -1,7 +1,7 @@
 For these API requests you will need to use a server API token. 
 Once you obtain it, you will need to use server API client.
 
-``` java
+``` ruby
 server_token = 'xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx'
 client = Postmark::ApiClient.new(server_token)
 ```
