@@ -45,6 +45,7 @@ client.create_template(name:'Welcome',
                        subject: 'Welcome email', 
                        html_body: '<html><body>Welcome, {{name}}!</body></html>', 
                        text_body: 'Welcome, {{name}}!')
+
 # => {:template_id=>2, :alias=>"welcome-v2", :name=>"Welcome", :active=>true}
 ```
 
