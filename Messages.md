@@ -2,7 +2,8 @@ For these API requests you will need to use a server API token.
 Once you obtain it, you will need to use server API client.
 
 ``` java
-ApiClient client = Postmark.getApiClient(<server token>);
+server_token = 'xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx'
+client = Postmark::ApiClient.new(<server token>, http_open_timeout: 15)
 ```
 
 List sent messages.
