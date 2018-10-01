@@ -4,4 +4,4 @@
 
 ### Getting Started
 
-If you are new to [Postmark](https://postmarkapp.com/), welcome! You can get started with the latest version of the client on our [Getting Started](https://github.com/wildbit/postmark-java/wiki/Getting-Started) wiki page.
+If you are new to [Postmark](https://postmarkapp.com/), welcome! You can get started with the latest version of the client on our [Getting Started](https://github.com/wildbit/postmark-gem/wiki/Getting-Started) wiki page.
