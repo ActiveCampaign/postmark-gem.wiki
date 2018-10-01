@@ -17,7 +17,7 @@ templates.first
 
 **Get template by ID**
 
-You can get the full template information by using it's ID or alias. You can identify the template by either it's `:template_id` or `:alias`.
+You can get the full template information by using it's ID or Alias. You can identify the template by either it's `:template_id` or `:alias`.
 
 ``` ruby
 # get template by ID
