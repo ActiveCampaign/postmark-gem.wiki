@@ -85,69 +85,6 @@ client.delete_signature(1)
 ```
 ### Managing Domains
 
-The client allows you to automate your domain management. For example, use the code below to [get a list](https://postmarkapp.com/developer/api/domains-api#list-domains) of the first N domains:
-
-``` ruby
-client.get_domains(offset: 0, count: 30)
-# => [{"name": "wildbit.com", "spf_verified": true, "dkim_verified": true, "weak_dkim": false, "return_path_domain_verified": false, "id": 3 }]
-```
-
-Get a domains enumerator:
-
-``` ruby
-client.domains.map { |s| s[:id] }
-# => [2]
-
-client.domains.lazy.select { |s| s[:name] == 'wildbit.com' }.first(2)
-# => [{"name": "wildbit.com", "spf_verified": true, "dkim_verified": true, "weak_dkim": false, "return_path_domain_verified": false, "id": 3 }]
-client.domains.size # Lazily evaluated on Ruby 2.0.0 and above, not supported on legacy Ruby versions
-# => 1
-
-client.domains.count # Calculates a count through iteration
-# => 1
-```
-
-[Create new](https://postmarkapp.com/developer/api/domains-api#create-domain) domains:
-
-``` ruby
-client.create_domain(name: 'postmarkapp.com', return_path_domain: 'return.postmarkapp.com')
-# => {"name": "postmarkapp.com", return_path_domain:"return.postmarkapp.com", "spf_verified": false, "spf_host": "postmarkapp.com", "spf_text_value": "v=spf1 a mx include:spf.mtasv.net ~all", "dkimverified": false, ..., "id": 1}
-```
-
-[Update existing](https://postmarkapp.com/developer/api/domains-api#edit-domain) domains:
-
-``` ruby
-client.update_domain(1, return_path_domain: 'updated-return.postmarkapp.com')
-# => {"name": "postmarkapp.com", return_path_domain:"updated-return.postmarkapp.com", "spf_verified": false, "spf_host": "postmarkapp.com", "spf_text_value": "v=spf1 a mx include:spf.mtasv.net ~all", "dkimverified": false, ..., "id": 1}
-```
-
-[Get details](https://postmarkapp.com/developer/api/domains-api#domain) for a domain:
-
-``` ruby
-client.get_domain(1)
-# => {"name": "postmarkapp.com", return_path_domain:"return.postmarkapp.com", "spf_verified": false, "spf_host": "postmarkapp.com", "spf_text_value": "v=spf1 a mx include:spf.mtasv.net ~all", "dkimverified": false, ..., "id": 1}
-```
-
-[Check on SPF](https://postmarkapp.com/developer/api/domains-api#verify-spf) verification status:
-
-``` ruby
-client.verified_domain_spf?(1345)
-# => true
-```
-
-[Rotate DKIM record](https://postmarkapp.com/developer/api/domains-api#rotate-dkim) for domain:
-
-``` ruby
-client.rotate_domain_dkim(1)
-# => {:dkim_text_value => '', ...}
-```
-
-[Delete](https://postmarkapp.com/developer/api/domains-api#delete-domainain) a domain:
-
-``` ruby
-client.delete_domain(1)
-# => {:error_code=>0, :message=>"Domain postmarkapp.com removed."}
-```
 
 ### Managing Servers
 
