@@ -16,7 +16,8 @@ client.server_info
 
 Update server details:
 
-``` java
+``` ruby
 client.update_server_info
+
 # => {:name=>"Testing", :color=>"blue", :bounce_hook_url=>"", :inbound_hash=>"c2ffffff74f8643e5f6086c81", :inbound_hook_url=>"", :smtp_api_activated=>true}
 ``` 
