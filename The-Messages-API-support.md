@@ -1,10 +1,3 @@
-### Inbound and Outbound
-
-Use `#get_messages` to retrieve messages (`:count` and `:offset` parameters 
-control pagination). Access inbound messages by passing `:inbound => true` as
-a parameter.
-
-
 ### Accessing Opens
 
 *Requires v1.3.0 or above.* Use `#get_opens` to retrieve opens (`:count` and `:offset` parameters 
