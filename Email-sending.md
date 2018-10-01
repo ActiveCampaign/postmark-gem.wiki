@@ -11,6 +11,8 @@ client = Postmark::ApiClient.new(<server token>, http_open_timeout: 15)
 
 ## Deliver a simple message
 
+Check out the code below to send a simple plain text email message.
+
 ``` ruby
 client.deliver(from: 'sheldon@bigbangtheory.com',
                to: 'Leonard Hofstadter <leonard@bigbangtheory.com>',
