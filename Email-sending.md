@@ -31,10 +31,7 @@ You can categorize outgoing email using the optional :tag property. If you use d
 client.deliver(from: 'sheldon@bigbangtheory.com',
                to: 'Penny <penny@bigbangtheory.com>',
                subject: 'Re: You cleaned my apartment???',
-               text_body: 'I couldn\'t sleep knowing that just outside my ' \
-                     'bedroom is our living room and just outside our ' \
-                     'living room is that hallway and immediately adjacent ' \
-                     'to that hallway is this!',
+               text_body: 'I couldn\'t sleep!',
                tag: 'confidential')
 
 # => {:to=>"Penny <penny@bigbangtheory.com>", :submitted_at=>"2013-05-09T03:00:55.4454938-04:00", :message_id=>"34aed4b3-3a95-xxxx-bd1d-88064909cc93", :error_code=>0, :message=>"OK"}
