@@ -9,13 +9,11 @@ client = Postmark::AccountApiClient.new(account_token, secure: true)
 Get server by ID
 
 ``` ruby
-// get server id from list of servers
-Integer serverId = client.getServers(Parameters.init().build("count", 5).build("offset", 0)).getServers().get(0).getId();
+client.get_server(1)
 
-// get server by id
-Server server = client.getServers(serverId);
-System.out.println(server.getName());
+# => { "ID": 1,"Name": "Staging Testing", "Color": "Red" ...}
 ``` 
+
 Create server
 
 ``` java
