@@ -3,21 +3,19 @@ You can retrieve many different statistics by API. Here are couple of examples o
 For these API requests you will need to use a server API token. 
 Once you obtain it, you will need to use server API client.
 
-``` java
-ApiClient client = Postmark.getApiClient(<server token>);
+``` ruby
+server_token = 'xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx'
+client = Postmark::ApiClient.new(server_token)
 ```
 
+**Listing outbound statistics**
 
-Listing outbound statistics.
+Retrieve the total number of Sent, Opened, Bounced, etc emails for the time period.
 
-``` java
-Calendar cal = Calendar.getInstance();
-cal.add(Calendar.DATE, - 365);
-Date lastYear = cal.getTime();
+``` ruby
+client.get_stats_totals(tag: 'welcome', fromdate: '2015-09-01', todate: '2015-09-30')
 
-// stats outbound
-OutboundStats stats = client.getOutboundStats(Parameters.init().build("fromDate", lastYear));
-System.out.println(stats.getBounced());
+# => {  :sent=>5234,  :bounced=>35 ... }
 ```
 
 List sent email statistics.
