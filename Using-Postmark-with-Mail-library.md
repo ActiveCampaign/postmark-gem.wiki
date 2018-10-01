@@ -196,3 +196,43 @@ end
 message.deliver
 # => #<Mail::Message:70355901588620, Multipart: true, Headers: <From: sheldon@bigbangtheory.com>, <To: leonard@bigbangtheory.com>, <Message-ID: cadba131-f6d6-4cfc-9892-16ee738ba54c>, <Subject: Re: Anything Can Happen Thursday>, <Content-Type: multipart/alternative; boundary=--==_mimepart_50ef7a6234a69_a4c73ffd01035adc207b8>>
 ```
+
+## Sending in batches
+
+You can also send `Mail::Message` objects in batches. Create an instance of
+`Postmark::ApiClient` as described in "Communicating with the API" section.
+
+``` ruby
+messages = []
+
+messages << Mail.new do
+  from            'sheldon@bigbangtheory.com'
+  to              'Leonard Hofstadter <leonard@bigbangtheory.com>'
+  subject         'Re: Come on, Sheldon. It will be fun.'
+  body            'That\'s what you said about the Green Lantern movie. You' \
+                  'were 114 minutes of wrong.'
+end
+
+messages << Mail.new do
+  from           'sheldon@bigbangtheory.com'
+  to             'Penny <penny@bigbangtheory.com>'
+  subject        'Re: You cleaned my apartment???'
+  body           'I couldn\'t sleep knowing that just outside my bedroom is ' \
+                 'our living room and just outside our living room is that ' \
+                 'hallway and immediately adjacent to that hallway is this!'
+  tag            'confidential'
+end
+
+client.deliver_messages(messages)
+# => [{:to=>"leonard@bigbangtheory.com", :submitted_at=>"2013-05-10T01:59:29.830486-04:00", :message_id=>"8ad0e8b0-xxxx-xxxx-951d-223c581bb467", :error_code=>0, :message=>"OK"}, {:to=>"penny@bigbangtheory.com", :submitted_at=>"2013-05-10T01:59:29.830486-04:00", :message_id=>"33c6240c-xxxx-xxxx-b0df-40bdfcf4e0f7", :error_code=>0, :message=>"OK"}]
+```
+
+After delivering a batch you can check on each message’s delivery status:
+
+``` ruby
+messages.first.delivered?
+# => true
+
+messages.all?(&:delivered)
+# => true
+```
