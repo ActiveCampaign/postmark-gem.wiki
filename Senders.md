@@ -8,13 +8,15 @@ client = Postmark::AccountApiClient.new(account_token, secure: true)
 
 You can easily list and manage all sender signatures within your account.
 
+**List sender signatures**
+
 ``` ruby
 // list sender signatures
 Signatures senders = client.getSenderSignatures(Parameters.init().build("count",6).build("offset",0));
 Integer senderId = senders.getSenderSignatures().get(0).getId();
 ```
 
-Retrieve sender signature details.
+**Retrieve sender signature details**
 
 ``` java
 // list sender signature details
@@ -22,7 +24,7 @@ SignatureDetails senderDetails = client.getSenderSignatureDetails(senderId);
 System.out.println(senderDetails.getConfirmed());
 ```
 
-Create a new sender signature.
+**Create a new sender signature**
 
 ``` ruby
 SignatureToCreate signature = new SignatureToCreate();
@@ -35,7 +37,7 @@ SignatureDetails senderDetails = client.createSenderSignature(signature);
 Integer senderId = senderDetails.getId();
 ```
 
-Update sender signature.
+**Update sender signature**
 
 ``` ruby
 SignatureToCreate signature = new SignatureToCreate();
@@ -45,7 +47,7 @@ signature.setName("Matt Smith");
 SignatureDetails senderDetails = client.setSenderSignature(senderId, signature);
 ```
 
-Delete existing sender signature.
+**Delete existing sender signature**
 
 ``` ruby
 // delete sender signature
