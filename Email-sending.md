@@ -119,6 +119,8 @@ message.deliver
 
 ## Sending a message with attachments
 
+You can add attachments to messages you send. Keep in mind attachment size is limited to 10Mb.
+
 ``` ruby
 message = Mail.new do
   from            'leonard@bigbangtheory.com'
