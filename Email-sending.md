@@ -20,7 +20,6 @@ client.deliver(from: 'sheldon@bigbangtheory.com',
                subject: 'Re: Come on, Sheldon. It will be fun.',
                text_body: 'That\'s what you said about the Green Lantern.')
 
-# response message
 # => {:to=>"Leonard Hofstadter <leonard@bigbangtheory.com>", :submitted_at=>"2013-05-09T02:45:16.2059023-04:00", :message_id=>"b2b268e3-6a70-xxxx-b897-49c9eb8b1d2e", :error_code=>0, :message=>"OK"}
 ```
 
