@@ -25,7 +25,7 @@ client.deliver(from: 'sheldon@bigbangtheory.com',
 
 ### Sending a message with tag
 
-You can categorize outgoing email using the optional :tag property. If you use different tags for the different types of emails your application generates, you will be able to get detailed statistics for them through the Postmark user interface.
+You can categorize outgoing email using the optional `:tag` property. If you use different tags for the different types of emails your application generates, you will be able to get detailed statistics for them through the Postmark user interface.
 
 ``` ruby
 client.deliver(from: 'sheldon@bigbangtheory.com',
@@ -39,8 +39,7 @@ client.deliver(from: 'sheldon@bigbangtheory.com',
 
 ### Sending a message with metadata
 
-
-To send metadata for emails you send, all you need to do is provide metadata for your messages in form of hash map. Metadata can provide even better and more advanced filtering and categorizing of your messages.
+To send metadata with email messages you send, all you need to do is provide metadata for your messages in form of a hash map. Metadata can provide better and more advanced filtering and categorizing of your messages.
 
 ``` ruby
 message = Mail.new do
@@ -55,10 +54,11 @@ message = Mail.new do
 end
 
 message.deliver
+
 # => #<Mail::Message:70185826686240, Multipart: true, Headers: <From: leonard@bigbangtheory.com>, <To: sheldon@bigbangtheory.com>, <Message-ID: ba644cc1-b5b1-4bcb-aaf8-2f290b5aad80>, <Subject: Have you seen these pictures of yours?>, <Content-Type: multipart/mixed; boundary=--==_mimepart_5121f9f1ec653_12c53fd569035ad817726>>
 ```
 
-## Sending a message with open tracking enabled
+### Sending a message with open tracking enabled
 
 Simply pass an HTML document as html_body parameter to `#deliver`. You can also enable open tracking by setting `track_opens` to `true`.
 
@@ -70,6 +70,7 @@ client.deliver(from: 'sheldon@bigbangtheory.com',
                           'General rule of thumb is 36 adults or 70 ' \
                           'children.</p>',
                track_opens: true)
+
 # => {:to=>"Leonard Hofstadter <leonard@bigbangtheory.com>", :submitted_at=>"2013-05-09T02:51:08.8789433-04:00", :message_id=>"75c28987-564e-xxxx-b6eb-e8071873ac06", :error_code=>0, :message=>"OK"}
 ```
 
@@ -123,7 +124,6 @@ message = Mail.new do
 end
 
 message.attachments['sheldon.jpeg'] = File.read('2.jpeg')
-
 message.deliver
 
 # => #<Mail::Message:70185826686240, Multipart: true, Headers: <From: leonard@bigbangtheory.com>, <To: sheldon@bigbangtheory.com>, <Message-ID: ba644cc1-b5b1-4bcb-aaf8-2f290b5aad80>, <Subject: Have you seen these pictures of yours?>, <Content-Type: multipart/mixed; boundary=--==_mimepart_5121f9f1ec653_12c53fd569035ad817726>>
@@ -157,7 +157,7 @@ client.deliver(from: 'leonard@bigbangtheory.com',
 # => {:to=>"Dr. Sheldon Cooper <sheldon@bigbangtheory.com>", :submitted_at=>"2013-05-09T02:56:12.2828813-04:00", :message_id=>"8ec0d283-8b93-xxxx-9d65-241d1777cf0f", :error_code=>0, :message=>"OK"}
 ```
 
-## Sending a multipart message
+### Sending a multipart message
 
 ``` ruby
 client.deliver(from: 'sheldon@bigbangtheory.com',
@@ -174,10 +174,9 @@ client.deliver(from: 'sheldon@bigbangtheory.com',
 # => {:to=>"Leonard Hofstadter <leonard@bigbangtheory.com>", :submitted_at=>"2013-05-09T02:58:00.089828-04:00", :message_id=>"bc973458-1315-xxxx-b295-6aa0a2b631ac", :error_code=>0, :message=>"OK"}
 ``` 
 
-## Sending to multiple recipients
+### Sending to multiple recipients
 
 You can pass multiple recipient addresses in the :to field and the optional :cc and :bcc fields. Note that Postmark has a limit of 50 recipients per message in total. You need to take care not to exceed that limit. Otherwise, you will get an error.
-
 
 ``` ruby
 client.deliver(from: 'sheldon@bigbangtheory.com',
