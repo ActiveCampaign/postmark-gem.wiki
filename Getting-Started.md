@@ -13,7 +13,8 @@ To read more about tokens, check out our [developer docs](https://postmarkapp.co
 Sending email with [Postmark](https://postmarkapp.com/) is super easy, check out the following code example.
 
 ``` ruby
-client = Postmark::ApiClient.new(<server token>, http_open_timeout: 15)
+server_token = 'xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx'
+client = Postmark::ApiClient.new(server token, http_open_timeout: 15)
 
 client.deliver(from: 'sheldon@bigbangtheory.com',
                to: 'Leonard Hofstadter <leonard@bigbangtheory.com>',
