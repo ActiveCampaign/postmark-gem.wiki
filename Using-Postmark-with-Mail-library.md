@@ -31,6 +31,8 @@ Mail.defaults do
 end
 ```
 
+Check out couple of examples of Mail library usage with Postmark.
+
 ###  Plain text message
 
 ``` ruby
