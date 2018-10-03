@@ -6,7 +6,7 @@ account_token = 'xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx'
 client = Postmark::AccountApiClient.new(account_token, secure: true)
 ```
 
-**Get server by ID**
+### Get server by ID
 
 ``` ruby
 client.get_server(2)
@@ -15,7 +15,7 @@ client.get_server(2)
 ```
 
 
-**Create server**
+### Create server
 
 ``` ruby
 client.create_server(name: 'Server', color: 'red')
@@ -23,7 +23,7 @@ client.create_server(name: 'Server', color: 'red')
 # => {:id=>2, :name=>"Server", :api_tokens=>[...], :server_link=>"...", :color=>"red", :smtp_api_activated=>false, :raw_email_enabled=>false, :inbound_address=>"...", :inbound_hook_url=>"", :bounce_hook_url=>"", :inbound_domain=>"", :inbound_hash=>"..."}
 ```
 
-**Update server**
+### Update server
 
 ``` ruby
 client.update_server(1, {
@@ -34,7 +34,7 @@ client.update_server(1, {
 })
 ``` 
 
-**Get list of servers**
+### Get list of servers
 
 You can automatically scale your architecture by exploiting the Servers API. Start with [loading a list](https://postmarkapp.com/developer/api/servers-api#list-servers) of your first 10 servers:
 
@@ -51,7 +51,7 @@ client.servers.take(3).map { |s| s[:id] }
 # => [1]
 ```
 
-**Delete a server**
+### Delete a server
 
 ``` ruby
 client.delete_server(2)
