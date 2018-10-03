@@ -36,4 +36,4 @@ Some useful options are:
 
 Please note that in in the code example above you need to retrieve `server_token` from your account, and you need to change `from address` to a verified signature, you created in your account.
 
-Next, we will check out more advanced sending techniques and other API features. Check out our wiki pages sidebar for details.
+Next, we will check out [more advanced sending techniques](https://github.com/wildbit/postmark-gem/wiki/Email-sending) and other API features. Check out our wiki pages sidebar for details.
