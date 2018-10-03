@@ -8,7 +8,7 @@ account_token = 'xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx'
 client = Postmark::AccountApiClient.new(account_token, secure: true)
 ```
 
-**List domains**
+### List domains
 
 ``` ruby
 client.get_domains(offset: 0, count: 30)
@@ -39,7 +39,7 @@ client.domains.count # Calculates a count through iteration
 cliend.get_domain(1)
 ```
 
-**Create a new domain**
+### Create a new domain
 
 ``` ruby 
 client.create_domain(name: 'postmarkapp.com', return_path_domain: 'return.postmarkapp.com')
@@ -47,7 +47,7 @@ client.create_domain(name: 'postmarkapp.com', return_path_domain: 'return.postma
 # => {"name": "postmarkapp.com", return_path_domain:"return.postmarkapp.com", "spf_verified": false, "spf_host": "postmarkapp.com", "spf_text_value": "v=spf1 a mx include:spf.mtasv.net ~all", "dkimverified": false, ..., "id": 1}
 ```
 
-**Update existing domain details**
+### Update existing domain details
 
 ``` ruby
 client.update_domain(1, return_path_domain: 'updated-return.postmarkapp.com')
@@ -55,7 +55,7 @@ client.update_domain(1, return_path_domain: 'updated-return.postmarkapp.com')
 # => {"name": "postmarkapp.com", return_path_domain:"updated-return.postmarkapp.com", "spf_verified": false, "spf_host": "postmarkapp.com", "spf_text_value": "v=spf1 a mx include:spf.mtasv.net ~all", "dkimverified": false, ..., "id": 1}
 ```
 
-**Trigger SPF verification for your domain**
+### Trigger SPF verification for your domain
 
 ``` ruby 
 client.verified_domain_spf?(1345)
@@ -63,7 +63,7 @@ client.verified_domain_spf?(1345)
 # => true
 ```
 
-**Trigger rotation of domain DKIM key**
+### Trigger rotation of domain DKIM key
 
 ``` ruby
 client.rotate_domain_dkim(1)
@@ -71,7 +71,7 @@ client.rotate_domain_dkim(1)
 # => {:dkim_text_value => '', ...}
 ```
 
-**Delete one of existing domains**
+### Delete one of existing domains
 
 ``` ruby 
 client.delete_domain(1)
