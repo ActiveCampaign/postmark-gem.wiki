@@ -34,6 +34,6 @@ Some useful options are:
 * `proxy_user` (string): proxy user.
 * `proxy_pass` (string): proxy password.
 
-Please note that in in the code example above you need to retrieve `server_token` from your account, and you need to change `<sender signature>` to a verified signature (from address), you created in your account.
+Please note that in in the code example above you need to retrieve `server_token` from your account, and you need to change from address to a verified signature, you created in your account.
 
 Next, we will check out more advanced sending techniques and other API features. Check out our wiki pages sidebar for details.
