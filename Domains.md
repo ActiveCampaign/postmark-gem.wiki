@@ -33,7 +33,7 @@ client.domains.count # Calculates a count through iteration
 # => 1
 ```
 
-**Retrieve single domain details**
+### Retrieve single domain details
 
 ``` ruby
 cliend.get_domain(1)
