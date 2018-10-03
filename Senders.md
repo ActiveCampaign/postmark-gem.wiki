@@ -8,7 +8,7 @@ client = Postmark::AccountApiClient.new(account_token, secure: true)
 
 You can easily list and manage all sender signatures within your account.
 
-**List sender signatures**
+### List sender signatures
 
 ``` ruby
 client.get_signatures(offset: 0, count: 30)
@@ -39,7 +39,7 @@ clieng.get_sender(1)
 # => {:domain=>"wildbit.com", :email_address=>"support@postmarkapp.com", ... }
 ```
 
-**Create a new sender signature**
+### Create a new sender signature
 
 ``` ruby
 client.create_sender(name: 'Postmark', from_email: 'support@postmarkapp.com')
@@ -47,7 +47,7 @@ client.create_sender(name: 'Postmark', from_email: 'support@postmarkapp.com')
 # => {:domain=>"postmarkapp.com", :email_address=>"support@postmarkapp.com", :reply_to_email_address=>"", :name=>"Postmark", :confirmed=>false, ..., :id=>1}
 ```
 
-**Update sender signature**
+### Update sender signature
 
 ``` ruby
 client.update_sender(1, name: 'Postmarkapp')
@@ -63,7 +63,7 @@ client.delete_signature(1)
 # => {:error_code=>0, :message=>"Signature support@postmarkapp.com removed."}
 ```
 
-**Resend confirmation email**
+### Resend confirmation email
 
 [Re-send](https://postmarkapp.com/developer/api/signatures-api#resend-confirmation) confirmation email for a signature:
 
@@ -73,7 +73,7 @@ client.resend_sender_confirmation(1)
 # => {:error_code=>0, :message=>"Confirmation email for Sender Signature support@postmarkapp.com was re-sent."} 
 ```
 
-**Request new Sender DKIM**
+### Request new Sender DKIM
 
 ``` ruby
 client.request_new_sender_dkim(1)
