@@ -1,4 +1,4 @@
-With [Postmark](https://postmarkapp.com/) you can send email super easy. Before diving into this chapter, make sure you have checked out our [getting started page](https://github.com/wildbit/postmark-gem/wiki/Getting-Started).
+With [Postmark](https://postmarkapp.com/) you can send email messages very easy. Before diving into this chapter, make sure you have checked out our [getting started page](https://github.com/wildbit/postmark-gem/wiki/Getting-Started).
 
 To send a simple email, all you need to do is create Postmark API client and send a mail message.
 
@@ -6,6 +6,7 @@ For these API requests you will need to use a server API token.
 Once you obtain it, you will need to use server API client.
 
 ``` ruby
+server_token = 'xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx'
 client = Postmark::ApiClient.new(<server token>, http_open_timeout: 15)
 ```
 
