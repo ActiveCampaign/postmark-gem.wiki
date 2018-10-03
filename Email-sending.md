@@ -58,6 +58,8 @@ message.deliver
 # => #<Mail::Message:70185826686240, Multipart: true, Headers: <From: leonard@bigbangtheory.com>, <To: sheldon@bigbangtheory.com>, <Message-ID: ba644cc1-b5b1-4bcb-aaf8-2f290b5aad80>, <Subject: Have you seen these pictures of yours?>, <Content-Type: multipart/mixed; boundary=--==_mimepart_5121f9f1ec653_12c53fd569035ad817726>>
 ```
 
+Please notice that in this case Mail library was used to compose the message. To find out more about this feature, check out the following [guide](https://github.com/wildbit/postmark-gem/wiki/Using-Postmark-with-Mail-library).
+
 ### Sending a message with open tracking enabled
 
 Simply pass an HTML document as html_body parameter to `#deliver`. You can also enable open tracking by setting `track_opens` to `true`.
