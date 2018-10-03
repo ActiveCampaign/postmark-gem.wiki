@@ -32,7 +32,7 @@ client.signatures.count # Calculates a count through iteration
 # => 1
 ```
 
-**Retrieve sender signature details**
+### Retrieve sender signature details
 
 ``` ruby
 clieng.get_sender(1)
