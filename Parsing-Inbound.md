@@ -30,7 +30,7 @@ end
 If you don’t like that the fields of the Inbound JSON document are all in CamelCase, you
 can use the `Postmark::Inbound.to_ruby_hash` method to give it some Ruby flavor.
 
-```
+``` ruby
 postmark_hash = Postmark::Json.decode(request.body.read)
 ruby_hash = Postmark::Inbound.to_ruby_hash(postmark_hash)
 
