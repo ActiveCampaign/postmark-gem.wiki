@@ -6,7 +6,7 @@ server_token = 'xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx'
 client = Postmark::ApiClient.new(server_token)
 ```
 
-**Get list of available templates**
+### Get list of available templates
 
 ``` ruby
 total_count, templates = client.get_templates(count: 2, offset: 0)
@@ -15,7 +15,7 @@ templates.first
 # => {:active=>true, :template_id=>1, :name=>"Welcome email", :alias=>nil}
 ```
 
-**Get template by ID**
+### Get template by ID
 
 You can get the full template information by using it's ID or Alias. You can identify the template by either it's `:template_id` or `:alias`.
 
@@ -26,7 +26,7 @@ client.get_template(1)
 # => {:name=>"Welcome", :template_id=>1, :subject=>"Hello from {{product}}!", :html_body=>nil, :text_body=>"This is {{product}} email.", :associated_server_id=>1, :active=>true, :alias=>nil}
 ``` 
 
-**Get template by Alias**
+### Get template by Alias
 
 ``` ruby
 # get template by Alias
@@ -49,7 +49,7 @@ client.create_template(name:'Welcome',
 # => {:template_id=>2, :alias=>"welcome-v2", :name=>"Welcome", :active=>true}
 ```
 
-**Update template by ID**
+### Update template by ID
 
 You can update template by identifying it by ID or Alias and providing template data you wish to update.
 
@@ -67,7 +67,7 @@ client.update_template('welcome-v2', name: 'Welcome to our product')
 # => {:template_id=>2, :alias=>"welcome-v2", :name=>"Welcome to our product", :active=>true}
 ```
 
-**Delete template by ID**
+### Delete template by ID
 
 ``` ruby
 client.delete_template(2)
@@ -75,7 +75,7 @@ client.delete_template(2)
 # => {:error_code=>0, :message=>"Template 2 removed."}
 ```
 
-**Delete template by Alias**
+### Delete template by Alias
 
 ``` ruby
 client.delete_template('template_alias')
@@ -83,7 +83,7 @@ client.delete_template('template_alias')
 # => {:error_code=>0, :message=>"Template 2 removed."}
 ```
 
-**Validate template**
+### Validate template
 
 We also have an API endpoint to validate an example template provided and also provide an example structure for the template model to provide when sending with this template. Full information about this endpoint can be found at the [Postmark API docs](https://postmarkapp.com/developer/api/templates-api#validate-template).
 
@@ -97,7 +97,7 @@ client.validate_template(subject: '{{#each}}')
 # => {:all_content_is_valid=>false, :html_body=>nil, :text_body=>nil, :subject=>{:content_is_valid=>false, :validation_errors=>[{:message=>"The 'each' block being opened requires a model path to be specified in the form '{#each <name>}'.", :line=>1, :character_position=>1}], :rendered_content=>nil}, :suggested_template_model=>nil}
 ```
 
-**Send email with template**
+### Send email with template
 
 The `deliver_with_template` method accepts almost all the same options as the regular `deliver` method with a few differences. First, you don't include :text_body, :html_body, or :subject as that data will be generated from your template. You will need to include :template_id or :template_alias for the template you want to use and :template_model which is a hash containing the variables your template requires. The minimum request info required would look like:
 
@@ -113,7 +113,7 @@ client.deliver_with_template(from: 'sheldon@bigbangtheory.com',
 
 You can still include the other fields that `deliver` method accepts such as :attachments, :tag, :track_opens, and others. You can view the full list of options at [Postmark API Docs](http://developer.postmarkapp.com/developer-api-templates.html#email-with-template)
 
-**Send batch email with templates**
+### Send batch email with templates
 
 When you have many templated emails to send at once (e.g., you need to alert multiple users on an event), the `deliver_in_batches_with_templates` method can come in handy. Provide it with an array of message attributes accepted by `deliver_with_template` and it will send them all in batches.
 
