@@ -36,7 +36,7 @@ client.domains.count # Calculates a count through iteration
 ### Retrieve single domain details
 
 ``` ruby
-cliend.get_domain(1)
+client.get_domain(1)
 ```
 
 ### Create a new domain
