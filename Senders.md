@@ -35,7 +35,7 @@ client.signatures.count # Calculates a count through iteration
 ### Retrieve sender signature details
 
 ``` ruby
-clieng.get_sender(1)
+client.get_sender(1)
 # => {:domain=>"wildbit.com", :email_address=>"support@postmarkapp.com", ... }
 ```
 
