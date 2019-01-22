@@ -8,6 +8,7 @@
 * [Email sending](https://github.com/wildbit/postmark-gem/wiki/Email-sending)
 * [Bounces](https://github.com/wildbit/postmark-gem/wiki/Bounces)
 * [Templates](https://github.com/wildbit/postmark-gem/wiki/Templates)
+* [Templates push](https://github.com/wildbit/postmark-gem/wiki/Templates-push)
 * [Server](https://github.com/wildbit/postmark-gem/wiki/Server)
 * [Servers](https://github.com/wildbit/postmark-gem/wiki/Servers)
 * [Messages](https://github.com/wildbit/postmark-gem/wiki/Messages)
