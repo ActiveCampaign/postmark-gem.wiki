@@ -87,7 +87,7 @@ client.update_template(1, name: 'Welcome to our product')
 # => {:template_id=>1, :alias=>null, :name=>"Welcome to our product", :active=>true}
 ```
 
-**Update template by Alias**
+**Update template or layout by Alias**
 
 ``` ruby
 client.update_template('welcome-v2', name: 'Welcome to our product')
@@ -111,7 +111,7 @@ client.delete_template('template_alias')
 # => {:error_code=>0, :message=>"Template 2 removed."}
 ```
 
-### Validate template
+### Validate template or layout
 
 We also have an API endpoint to validate an example template provided and also provide an example structure for the template model to provide when sending with this template. Full information about this endpoint can be found at the [Postmark API docs](https://postmarkapp.com/developer/api/templates-api#validate-template).
 
@@ -123,6 +123,14 @@ client.validate_template(html_body: '<html><body>Welcome to {{product}}, {{name}
 client.validate_template(subject: '{{#each}}')
 
 # => {:all_content_is_valid=>false, :html_body=>nil, :text_body=>nil, :subject=>{:content_is_valid=>false, :validation_errors=>[{:message=>"The 'each' block being opened requires a model path to be specified in the form '{#each <name>}'.", :line=>1, :character_position=>1}], :rendered_content=>nil}, :suggested_template_model=>nil}
+```
+
+Similarly you can validate layout.
+
+``` ruby
+client.validate_template(template_type: 'Layout', html_body: '<html><body>{{{@content}}}</body></html>', text_body: '{{{@content}}}')
+
+# => {:all_content_is_valid=>true, :html_body=>{:content_is_valid=>true, :validation_errors=>[], :rendered_content=>"<html><head></head><body>[Template @content goes here]</body></html>"}, :text_body=>{:content_is_valid=>true, :validation_errors=>[], :rendered_content=>"[Template @content goes here]"}, :subject=>nil, :suggested_template_model=>{}}
 ```
 
 ### Send email with template
