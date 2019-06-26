@@ -52,7 +52,7 @@ client.get_template('test_alias')
 # => {:name=>"Welcome", :template_id=>1, :subject=>"Hello from {{product}}!", :html_body=>nil, :text_body=>"This is {{product}} email.", :associated_server_id=>1, :active=>true, :alias=>"test_alias"}
 ``` 
 
-**Create a new template or layout**
+### Create a new template or layout
 
 You can easily create template with `create_template` method:
 
