@@ -8,11 +8,28 @@ client = Postmark::ApiClient.new(server_token)
 
 ### Get list of available templates
 
+Retrieve templates and layouts list.
+
 ``` ruby
 total_count, templates = client.get_templates(count: 2, offset: 0)
 
 templates.first
-# => {:active=>true, :template_id=>1, :name=>"Welcome email", :alias=>nil}
+# => {:active=>true, :template_id=>1, :name=>"Welcome email", :alias=>nil, :template_type=>"Layout"}
+
+templates.last
+# => {:active=>true, :template_id=>1, :name=>"Welcome email", :alias=>nil, :template_type=>"Standard"}
+```
+
+Retrieve layouts list.
+
+``` ruby
+total_count, templates = client.get_templates(count: 2, offset: 0, templateType: 'Layout')
+
+templates.first
+# => {:active=>true, :template_id=>1, :name=>"Welcome email", :alias=>nil, :template_type=>"Layout"}
+
+templates.last
+# => {:active=>true, :template_id=>1, :name=>"Welcome email", :alias=>nil, :template_type=>"Layout"}
 ```
 
 ### Get template by ID
