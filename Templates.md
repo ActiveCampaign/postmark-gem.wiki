@@ -43,7 +43,7 @@ client.get_template(1)
 # => {:name=>"Welcome", :template_id=>1, :subject=>"Hello from {{product}}!", :html_body=>nil, :text_body=>"This is {{product}} email.", :associated_server_id=>1, :active=>true, :alias=>nil}
 ``` 
 
-### Get template by Alias
+### Get template or layout by Alias
 
 ``` ruby
 # get template by Alias
@@ -52,7 +52,7 @@ client.get_template('test_alias')
 # => {:name=>"Welcome", :template_id=>1, :subject=>"Hello from {{product}}!", :html_body=>nil, :text_body=>"This is {{product}} email.", :associated_server_id=>1, :active=>true, :alias=>"test_alias"}
 ``` 
 
-**Create a new template**
+**Create a new template or layout**
 
 You can easily create template with `create_template` method:
 
@@ -63,7 +63,16 @@ client.create_template(name:'Welcome',
                        html_body: '<html><body>Welcome, {{name}}!</body></html>', 
                        text_body: 'Welcome, {{name}}!')
 
-# => {:template_id=>2, :alias=>"welcome-v2", :name=>"Welcome", :active=>true}
+# => {:template_type => 'Standard', :template_id=>2, :alias=>"welcome-v2", :name=>"Welcome", :active=>true, :layout_template => nil}
+```
+
+``` ruby 
+client.create_template(template_type: 'Layout',
+                       name:'Welcome',
+                       alias: 'layout',
+                       html_body: '<html><body>{{{@content}}}</body></html>',
+                       text_body: '{{{@content}}}')
+# => {:template_type: 'Layout', :template_id=>2, :alias=>"welcome-v2", :name=>"Welcome", :active=>true, :layout_template => nil}
 ```
 
 ### Update template by ID
