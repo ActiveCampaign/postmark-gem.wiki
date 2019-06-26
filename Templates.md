@@ -66,6 +66,8 @@ client.create_template(name:'Welcome',
 # => {:template_type => 'Standard', :template_id=>2, :alias=>"welcome-v2", :name=>"Welcome", :active=>true, :layout_template => nil}
 ```
 
+Similarly you can easily create layout.
+
 ``` ruby 
 client.create_template(template_type: 'Layout',
                        name:'Welcome',
