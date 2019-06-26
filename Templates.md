@@ -6,7 +6,7 @@ server_token = 'xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx'
 client = Postmark::ApiClient.new(server_token)
 ```
 
-### Get list of available templates
+### Get list of available templates or layouts
 
 Retrieve templates and layouts list.
 
