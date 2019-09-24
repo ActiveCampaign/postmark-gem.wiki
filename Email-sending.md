@@ -10,7 +10,7 @@ server_token = 'xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx'
 client = Postmark::ApiClient.new(<server token>, http_open_timeout: 15)
 ```
 
-### Deliver a simple message
+### Send a simple message
 
 Check out the code below to see how to send a simple plain text email message.
 
@@ -23,7 +23,7 @@ client.deliver(from: 'sheldon@bigbangtheory.com',
 # => {:to=>"Leonard Hofstadter <leonard@bigbangtheory.com>", :submitted_at=>"2013-05-09T02:45:16.2059023-04:00", :message_id=>"b2b268e3-6a70-xxxx-b897-49c9eb8b1d2e", :error_code=>0, :message=>"OK"}
 ```
 
-### Sending a message with tag
+### Send a message with tag
 
 You can categorize outgoing email using the optional `:tag` property. If you use different tags for the different types of emails your application generates, you will be able to get detailed statistics for them through the Postmark user interface.
 
@@ -35,6 +35,23 @@ client.deliver(from: 'sheldon@bigbangtheory.com',
                tag: 'confidential')
 
 # => {:to=>"Penny <penny@bigbangtheory.com>", :submitted_at=>"2013-05-09T03:00:55.4454938-04:00", :message_id=>"34aed4b3-3a95-xxxx-bd1d-88064909cc93", :error_code=>0, :message=>"OK"}
+```
+
+### Send a message with custom headers
+
+Check out the code below to see how to send a simple plain text email message.
+
+``` ruby
+client.deliver(from: 'sheldon@bigbangtheory.com',
+               to: 'Leonard Hofstadter <leonard@bigbangtheory.com>',
+               subject: 'Re: Come on, Sheldon. It will be fun.',
+               text_body: 'That\'s what you said about the Green Lantern.',
+               headers: [
+                    {name: "Header1", value: "Value1"},
+                    {name: 'Header2', value: 'Value2'}
+                ])
+
+# => {:to=>"Leonard Hofstadter <leonard@bigbangtheory.com>", :submitted_at=>"2019-05-09T02:45:16.2059023-04:00", :message_id=>"b21268e3-6a70-xxxx-b897-49c9eb8b1d2e", :error_code=>0, :message=>"OK"}
 ```
 
 ### Sending a message with metadata
