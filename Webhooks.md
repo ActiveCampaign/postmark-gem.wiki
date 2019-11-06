@@ -59,7 +59,7 @@ client.update_webhook(12345, {:url=>"http://test_updated.com"})
 ### Delete webhook by ID
 
 ``` ruby
-client.delete_webhook(2)
+client.delete_webhook(12345)
 
 # => {:error_code=>0, :message=>"Webhook 12345 removed."}
 ```
