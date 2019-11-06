@@ -20,12 +20,9 @@ You can get the full webhook information by using it's ID.
 
 ``` ruby
 # get webhook by ID
-client.get_webhook(7186083)
+client.get_webhook(12345)
 
-=> [{:id=>12345,
-     :url=>"http://example.com",
-     :message_stream=>"outbound",
-     :triggers=>{"Open"=>{"Enabled"=>false, "PostFirstOpenOnly"=>false}, "Click"=>{"Enabled"=>false}, "Delivery"=>{"Enabled"=>false}, "Bounce"=>{"Enabled"=>false, "IncludeContent"=>false}, "SpamComplaint"=>{"Enabled"=>false, "IncludeContent"=>false}}}]
+# => {:id=>12345,:url=>"http://example.com", :message_stream=>"outbound",:triggers=>{"Open"=>{"Enabled"=>false, "PostFirstOpenOnly"=>false}, "Click"=>{"Enabled"=>false}, "Delivery"=>{"Enabled"=>false}, "Bounce"=>{"Enabled"=>false, "IncludeContent"=>false}, "SpamComplaint"=>{"Enabled"=>false, "IncludeContent"=>false}}}
 ``` 
 
 
