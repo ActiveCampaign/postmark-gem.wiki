@@ -42,6 +42,8 @@ client.create_webhook(
          SpamComplaint: { Enabled: true, IncludeContent: false }
      }
     })
+
+# => {:id=>12345,:url=>"http://example.com", :message_stream=>"outbound",:triggers=>{"Open"=>{"Enabled"=>false, "PostFirstOpenOnly"=>false}, "Click"=>{"Enabled"=>false}, "Delivery"=>{"Enabled"=>false}, "Bounce"=>{"Enabled"=>false, "IncludeContent"=>false}, "SpamComplaint"=>{"Enabled"=>false, "IncludeContent"=>false}}}
 ```
 
 ### Update webhook by ID
