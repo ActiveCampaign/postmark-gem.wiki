@@ -51,8 +51,9 @@ client.create_webhook(
 You can update webhook by identifying it by ID and providing data you wish to update.
 
 ``` ruby
-client.update_template(1, name: 'Welcome to our product')
-client.update_webhook(7186083, {:url=>"http://test_updated.com"})
+client.update_webhook(12345, {:url=>"http://test_updated.com"})
+
+# => {:id=>12345,:url=>"http://example.com", :message_stream=>"outbound",:triggers=>{"Open"=>{"Enabled"=>false, "PostFirstOpenOnly"=>false}, "Click"=>{"Enabled"=>false}, "Delivery"=>{"Enabled"=>false}, "Bounce"=>{"Enabled"=>false, "IncludeContent"=>false}, "SpamComplaint"=>{"Enabled"=>false, "IncludeContent"=>false}}}
 ```
 
 ### Delete webhook by ID
