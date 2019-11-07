@@ -1,10 +1,3 @@
-**NOT RELEASED YET**
-
-
-
-
-
-
 For these API requests you will need to use a server API token. 
 Once you obtain it, you will need to use server API client.
 
