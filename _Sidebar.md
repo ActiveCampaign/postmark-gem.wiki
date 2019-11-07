@@ -11,6 +11,7 @@
 * [Templates push](https://github.com/wildbit/postmark-gem/wiki/Templates-push)
 * [Server](https://github.com/wildbit/postmark-gem/wiki/Server)
 * [Servers](https://github.com/wildbit/postmark-gem/wiki/Servers)
+* [Webhooks](https://github.com/wildbit/postmark-gem/wiki/Webhooks)
 * [Messages](https://github.com/wildbit/postmark-gem/wiki/Messages)
 * [Domains](https://github.com/wildbit/postmark-gem/wiki/Domains)
 * [Sender Signatures](https://github.com/wildbit/postmark-gem/wiki/Senders)
