@@ -59,13 +59,3 @@ client.activate_bounce(654714902)
 
 # => {:id=>654714902, :type=>"Transient", :type_code=>2, :name=>"Message delayed", :message_id=>"1fdf3729-xxxx-xxxx-xxxx-96da7a23268b", :description=>"The server could not temporarily deliver your message (ex: Message is delayed due to network troubles).", :details=>"action: failed\r\n", :email=>"tema@wildbit.com", :bounced_at=>"2013-04-10T01:01:35.0965184-04:00", :dump_available=>true, :inactive=>false, :can_activate=>true, :subject=>"bounce test"}
 ```
-### Get bounce message tags
-
-To retrieve all bounce message tags:
-
-``` ruby
-# retrieve a list of all bounce tags
-
-client.get_bounced_tags
-# => ["confidential"]
-```
