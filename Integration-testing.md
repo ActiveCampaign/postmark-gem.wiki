@@ -33,7 +33,7 @@ class User
 end
 ```
 
-We're currently verifying that the email was sent by checking the `error_code` in the response body from Postmark and setting `emailed` to true. Eventually we'd like to add some additional functionality such as storing the `message_id` returned from Postmark so that we can store that alongside the user but this will work for now.
+In the example above, we are verifying that the email was sent by checking the `error_code` in the response body from Postmark and setting `emailed` to true. Eventually we'd like to add some additional functionality such as storing the `message_id` returned from Postmark so that we can store that alongside the user but this will work for now.
 
 Now that we have a functioning Postmark integration it'd be nice to be able to add a spec that we can run offline and without needing a connection to the Postmark API. In order to do that we'll start off by just utilizing Webmock to mock our responses and then we'll later add in VCR to automatically stub our requests. Go ahead and install webmock via Bundler or `gem install webmock`.
 
