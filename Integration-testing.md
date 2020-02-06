@@ -99,83 +99,88 @@ RSpec.describe User do
 end   
 ```
 
-Now if we run our spec again we should see that it successfully passed indicating that our `send_email` function is working as expected. Webmock is great for simpler specs where you only care about a few small details but if you want to deal with more elaborate requests it can be nice to let VCR step in and do the heavy lifting to stub requests with the real API. Go ahead and install VCR via Bundler or `gem install vcr`.
+Now if we run our spec again we should see that it successfully passed indicating that our `send_email` function is working as expected. Webmock is great for simpler specs where you only care about a few small details but if you want to deal with more elaborate requests it can be nice to let VCR step in and do the heavy lifting to stub requests with the real API. 
+
+### Further testing with VCR
+
+Go ahead and install VCR via Bundler or `gem install vcr`.
 
 To start utilizing VCR we just need to add a simple configure block and then give it a cassette to record the request in. Go ahead and make the directory where VCR will store it's cassettes(`mkdir -p fixtures/vcr_cassettes`). The cassettes will contain the recorded request and response for every external web request.
 
-`
-    require 'rspec'
-    require 'webmock/rspec'
-    require 'vcr'
-    require_relative 'user'
-    
-    VCR.configure do |config|
-      config.cassette_library_dir = "fixtures/vcr_cassettes"
-      config.hook_into :webmock
-    end
-    
-    RSpec.describe User do
-      let(:user) { User.new }
-    
-      describe '#send_email' do
-        before { user.email_address = 'user@example.com' }
-    
-        context 'success' do
-          subject do
-            user.send_email
-          end
-    
-          it 'marks as emailed' do
-            subject
-            expect(user.emailed).to be_truthy
-          end
-        end
+```ruby
+require 'rspec'
+require 'webmock/rspec'
+require 'vcr'
+require_relative 'user'
+
+VCR.configure do |config|
+  config.cassette_library_dir = "fixtures/vcr_cassettes"
+  config.hook_into :webmock
+end
+
+RSpec.describe User do
+  let(:user) { User.new }
+
+  describe '#send_email' do
+    before { user.email_address = 'user@example.com' }
+
+    context 'success' do
+      subject do
+        user.send_email
+      end
+
+      it 'marks as emailed' do
+        subject
+        expect(user.emailed).to be_truthy
       end
     end
-`
+  end
+end
+```
 
-Now that we've configured VCR we can write our first live spec. For this spec we'll verify a few additional details from the request such as the `message_id` and `error_code`. 
+Now that we've configured VCR we can write our first live spec. 
+For this spec we'll verify a few additional details from the request such as the `message_id` and `error_code`. 
 
-`
-    require 'rspec'
-    require 'webmock/rspec'
-    require 'vcr'
-    require_relative 'user'
-    
-    VCR.configure do |config|
-      config.cassette_library_dir = "fixtures/vcr_cassettes"
-      config.hook_into :webmock
-    end
-    
-    RSpec.describe User do
-      let(:user) { User.new }
-    
-      describe '#send_email' do
-        before { user.email_address = 'user@example.com' }
-    
-        context 'success' do
-          subject do
-            VCR.use_cassette("successful_notification") do
-              user.send_email
-            end
-          end
-    
-          it 'has a message_id' do
-            expect(subject[:message_id]).to_not be_empty
-          end
-    
-          it 'does not have an error' do
-            expect(subject[:error_code]).to eq(0)
-          end
-    
-          it 'marks as emailed' do
-            subject
-            expect(user.emailed).to be_truthy
-          end
+```ruby
+require 'rspec'
+require 'webmock/rspec'
+require 'vcr'
+require_relative 'user'
+
+VCR.configure do |config|
+  config.cassette_library_dir = "fixtures/vcr_cassettes"
+  config.hook_into :webmock
+end
+
+RSpec.describe User do
+  let(:user) { User.new }
+
+  describe '#send_email' do
+    before { user.email_address = 'user@example.com' }
+
+    context 'success' do
+      subject do
+        VCR.use_cassette("successful_notification") do
+          user.send_email
         end
       end
+
+      it 'has a message_id' do
+        expect(subject[:message_id]).to_not be_empty
+      end
+
+      it 'does not have an error' do
+        expect(subject[:error_code]).to eq(0)
+      end
+
+      it 'marks as emailed' do
+        subject
+        expect(user.emailed).to be_truthy
+      end
     end
-`
+  end
+end
+```
 
 Now we have a few expectations in place based on the actual API response details:
 
