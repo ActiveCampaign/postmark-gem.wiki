@@ -4,7 +4,7 @@ This approach minimizes the amount of manual stubbing needed against the Postmar
 
 ### Writing integration tests with Webmock
 
-Here's a simple ruby script that integrates with Postmark by sending the user an email and then based on the response from Postmark return response whether the user email was sent over to Postmark.
+Here's a simple ruby script that integrates with Postmark by sending the user an email and then based on the response from Postmark return result whether the user email was sent over to Postmark.
 
 > user.rb file content
 
