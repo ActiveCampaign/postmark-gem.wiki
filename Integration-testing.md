@@ -37,65 +37,67 @@ We're currently verifying that the email was sent by checking the `error_code` i
 
 Now that we have a functioning Postmark integration it'd be nice to be able to add a spec that we can run offline and without needing a connection to the Postmark API. In order to do that we'll start off by just utilizing Webmock to mock our responses and then we'll later add in VCR to automatically stub our requests. Go ahead and install webmock via Bundler or `gem install webmock`.
 
-user_spec.rb
+> user_spec.rb file content
 
-`
-    require 'rspec'
-    require 'webmock/rspec'
-    require_relative 'user'
-    
-    RSpec.describe User do
-      let(:user) { User.new }
-    
-      describe '#send_email' do
-        before { user.email_address = 'user@example.com' }
-    
-        context 'success' do
-          subject do
-            user.send_email
-          end
-    
-          it 'marks as emailed' do
-            user.send_email
-            expect(user.emailed).to be_truthy
-          end
-        end
+```ruby
+require 'rspec'
+require 'webmock/rspec'
+require_relative 'user'
+
+RSpec.describe User do
+  let(:user) { User.new }
+
+  describe '#send_email' do
+    before { user.email_address = 'user@example.com' }
+
+    context 'success' do
+      subject do
+        user.send_email
+      end
+
+      it 'marks as emailed' do
+        user.send_email
+        expect(user.emailed).to be_truthy
       end
     end
-`
+  end
+end
+````
 
-If we go ahead and run that spec(`ruby rspec user_spec.rb.`) we'll see that Webmock blocks the API request from happening and provides instructions on how to stub the request, now lets go ahead and add in a stub for the request. Since we know from [the documentation](https://postmarkapp.com/developer/api/email-api#send-a-single-email) that an `ErrorCode` of `0` means a successful send we'll go ahead and just return that in the response for our spec. 
+If we go ahead and run that spec(`rspec user_spec.rb.`) we will see that Webmock blocks the API request from happening and provides instructions on how to stub the request, now lets go ahead and add in a stub for the request. 
+
+Since we know from [the documentation](https://postmarkapp.com/developer/api/email-api#send-a-single-email) that an `ErrorCode` of `0` means a successful send we'll go ahead and just return that in the response for our spec. 
 
 *Note: Webmock provides the ability to mock as much as you need about the request, add and adjust the stub as needed for your use case.*
 
-`
-    require 'rspec'
-    require 'webmock/rspec'
-    require_relative 'user'
-    
-    RSpec.describe User do
-      let(:user) { User.new }
-    
-      describe '#send_email' do
-        before { user.email_address = 'user@example.com' }
-    
-        context 'success' do
-          subject do
-            user.send_email
-          end
-    
-          it 'marks as emailed' do
-            stub_request(:post, "https://api.postmarkapp.com/email")
-              .to_return(status: 200, body: { ErrorCode: 0 }.to_json)
-    
-            subject
-    
-            expect(user.emailed).to be_truthy
-          end
-        end
+```ruby
+require 'rspec'
+require 'webmock/rspec'
+require_relative 'user'
+
+RSpec.describe User do
+  let(:user) { User.new }
+
+  describe '#send_email' do
+    before { user.email_address = 'user@example.com' }
+
+    context 'success' do
+      subject do
+        user.send_email
+      end
+
+      it 'marks as emailed' do
+        stub_request(:post, "https://api.postmarkapp.com/email")
+          .to_return(status: 200, body: { ErrorCode: 0 }.to_json)
+
+        subject
+
+        expect(user.emailed).to be_truthy
       end
     end
-`
+  end
+end   
+```
 
 Now if we run our spec again we should see that it successfully passed indicating that our `send_email` function is working as expected. Webmock is great for simpler specs where you only care about a few small details but if you want to deal with more elaborate requests it can be nice to let VCR step in and do the heavy lifting to stub requests with the real API. Go ahead and install VCR via Bundler or `gem install vcr`.
 
