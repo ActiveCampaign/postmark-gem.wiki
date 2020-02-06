@@ -6,7 +6,7 @@ With this approach it minimizes the amount of manual stubbing needed against the
 
 Here's a simple ruby script that integrates with Postmark by sending the user an email and then based on the response from Postmark return response whether the user email was sent over to Postmark.
 
-> user.rb
+content of: > user.rb
 
 ```ruby
 require 'postmark'
