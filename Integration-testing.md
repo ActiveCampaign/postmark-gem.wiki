@@ -64,7 +64,7 @@ RSpec.describe User do
 end
 ````
 
-If we go ahead and run that spec(`rspec user_spec.rb.`) we will see that Webmock blocks the API request from happening and provides instructions on how to stub the request, now lets go ahead and add in a stub for the request. 
+If we go ahead and run that spec(`rspec user_spec.rb.`) we will see that Webmock blocks the API request from happening and provides instructions on how to stub the request. Now lets go ahead and add in a stub for the request. 
 
 Since we know from [the documentation](https://postmarkapp.com/developer/api/email-api#send-a-single-email) that an `ErrorCode` of `0` means a successful send we'll go ahead and just return that in the response for our spec. 
 
