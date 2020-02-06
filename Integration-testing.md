@@ -68,7 +68,7 @@ If we go ahead and run that spec(`rspec user_spec.rb.`) we will see that Webmock
 
 Since we know from [the documentation](https://postmarkapp.com/developer/api/email-api#send-a-single-email) that an `ErrorCode` of `0` means a successful send we'll go ahead and just return that in the response for our spec. 
 
-* **Note:** Webmock provides the ability to mock as much as you need about the request, add and adjust the stub as needed for your use case.*
+***Note:** Webmock provides the ability to mock as much as you need about the request, add and adjust the stub as needed for your use case.*
 
 ```ruby
 require 'rspec'
