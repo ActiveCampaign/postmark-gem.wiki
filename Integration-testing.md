@@ -33,7 +33,7 @@ class User
 end
 ```
 
-This is how the basic rspec test case would look like:
+Then we could use that class in the following way to write our basic test case:
 
 > user_spec.rb file content
 
