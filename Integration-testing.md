@@ -39,7 +39,6 @@ Then we could use that class in the following way to write our basic test case:
 
 ```ruby
 require 'rspec'
-require 'webmock/rspec'
 require_relative 'user'
 
 RSpec.describe User do
