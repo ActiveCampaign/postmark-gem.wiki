@@ -190,73 +190,73 @@ Now we have a few expectations in place based on the actual API response details
 
 Now that we have that in place we can go ahead and run our spec which will hit the live Postmark API the first time we run it and record the cassette. For subsequent runs it'll utilize the cassette to replay the request instead of hitting the Postmark API which will also speed up our spec and allow us to run it offline or in our CI.
 
-`
-    ➜  rspec user_spec.rb
-    ...
-    
-    Finished in 2.67 seconds (files took 0.2091 seconds to load)
-    3 examples, 0 failures
-`
+```ruby
+➜  rspec user_spec.rb
+...
+
+Finished in 2.67 seconds (files took 0.2091 seconds to load)
+3 examples, 0 failures
+```
 
 Running our spec the second time you'll notice our spec finished in a fraction of the time because we've gotten rid of the whole HTTP request cycle, 0.017s vs. 2.67s.
 
-`
-    ➜ rspec user_spec.rb
-    ...
-   
-    Finished in 0.0166 seconds (files took 0.21077 seconds to load)
-    3 examples, 0 failures
-`
+```ruby
+➜ rspec user_spec.rb
+...
+
+Finished in 0.0166 seconds (files took 0.21077 seconds to load)
+3 examples, 0 failures
+```
 
 If you inspect the newly created cassette file you'll see the full details from the Postmark API request and response. Now whenever you run this spec VCR will use the cassette details instead of making a live request to the Postmark API.
 
-`
-    ➜  cat fixtures/vcr_cassettes/successful_notification.yml
-    ---
-    http_interactions:
-    - request:
-        method: post
-        uri: https://api.postmarkapp.com/email
-        body:
-          encoding: UTF-8
-          string: '{"From":"confirmedsender@example.com","To":"user@example.com","Subject":"Hello
-            World","TextBody":"Welcome!","ReplyTo":"","Cc":"","Bcc":""}'
-        headers:
-          User-Agent:
-          - Postmark Ruby Gem v1.19.1
-          Content-Type:
-          - application/json
-          Accept:
-          - application/json
-          X-Postmark-Server-Token:
-          - abcxyz-123456
-          Accept-Encoding:
-          - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
-      response:
-        status:
-          code: 200
-          message: OK
-        headers:
-          Cache-Control:
-          - private
-          Content-Type:
-          - application/json; charset=utf-8
-          X-Postmark-Account:
-          - '123456'
-          X-Postmark-Server:
-          - '123456'
-          Server:
-          - unicorns-double-rainbow
-          X-Powered-By:
-          - ASP.NET
-          Date:
-          - Wed, 15 Jan 2020 18:26:03 GMT
-          Transfer-Encoding:
-          - chunked
-        body:
-          encoding: ASCII-8BIT
-          string: '{"To":"user@example.com","SubmittedAt":"2020-01-15T13:26:04.5279314-05:00","MessageID":"80e7173d-2e1e-4518-8fbd-9252334fcd41","ErrorCode":0,"Message":"OK"}'
-        http_version:
-      recorded_at: Wed, 15 Jan 2020 18:26:04 GMT
-    recorded_with: VCR 5.0.0
-`
+```ruby
+➜  cat fixtures/vcr_cassettes/successful_notification.yml
+---
+http_interactions:
+- request:
+    method: post
+    uri: https://api.postmarkapp.com/email
+    body:
+      encoding: UTF-8
+      string: '{"From":"confirmedsender@example.com","To":"user@example.com","Subject":"Hello
+        World","TextBody":"Welcome!","ReplyTo":"","Cc":"","Bcc":""}'
+    headers:
+      User-Agent:
+      - Postmark Ruby Gem v1.19.1
+      Content-Type:
+      - application/json
+      Accept:
+      - application/json
+      X-Postmark-Server-Token:
+      - abcxyz-123456
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Cache-Control:
+      - private
+      Content-Type:
+      - application/json; charset=utf-8
+      X-Postmark-Account:
+      - '123456'
+      X-Postmark-Server:
+      - '123456'
+      Server:
+      - unicorns-double-rainbow
+      X-Powered-By:
+      - ASP.NET
+      Date:
+      - Wed, 15 Jan 2020 18:26:03 GMT
+      Transfer-Encoding:
+      - chunked
+    body:
+      encoding: ASCII-8BIT
+      string: '{"To":"user@example.com","SubmittedAt":"2020-01-15T13:26:04.5279314-05:00","MessageID":"80e7173d-2e1e-4518-8fbd-9252334fcd41","ErrorCode":0,"Message":"OK"}'
+    http_version:
+  recorded_at: Wed, 15 Jan 2020 18:26:04 GMT
+recorded_with: VCR 5.0.0
+```
