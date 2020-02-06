@@ -2,34 +2,36 @@ There are a few ways to test your integration with Postmark when you're using th
 
 With this approach it minimizes the amount of manual stubbing needed against the Postmark gem and lets you focus on the integration instead of stubbing our API.
 
-Here's a simple ruby script that integrates with Postmark by sending the user an email and then based on the response from Postmark sets whether the user email was sent over to Postmark.
+### Writing integration tests with Webmock
+
+Here's a simple ruby script that integrates with Postmark by sending the user an email and then based on the response from Postmark return response whether the user email was sent over to Postmark.
 
 user.rb
 
-`ruby
-    require 'postmark'
-    
-    POSTMARK_TOKEN = 'your-server-token'
-    
-    class User
-      attr_accessor :email_address, :emailed
-    
-      def send_email
-        client = Postmark::ApiClient.new(POSTMARK_TOKEN)
-    
-        begin
-          email = client.deliver(from: 'confirmedsender@example.com',
-                                 to: @email_address,
-                                 subject: 'Hello World',
-                                 text_body: 'Welcome!')
-    
-          @emailed = email[:error_code] == 0
-    
-          email
-        end
-      end
+```ruby
+require 'postmark'
+
+POSTMARK_TOKEN = 'your-server-token'
+
+class User
+  attr_accessor :email_address, :emailed
+
+  def send_email
+    client = Postmark::ApiClient.new(POSTMARK_TOKEN)
+
+    begin
+      email = client.deliver(from: 'confirmedsender@example.com',
+                             to: @email_address,
+                             subject: 'Hello World',
+                             text_body: 'Welcome!')
+
+      @emailed = email[:error_code] == 0
+
+      email
     end
-`
+  end
+end
+```
 
 We're currently verifying that the email was sent by checking the `error_code` in the response body from Postmark and setting `emailed` to true. Eventually we'd like to add some additional functionality such as storing the `message_id` returned from Postmark so that we can store that alongside the user but this will work for now.
 
