@@ -3,7 +3,7 @@ To send a simple email, all you need to do is create Postmark API client and sen
 For these API requests you will need to use a server API token. 
 Once you obtain it, you will need to use server API client.
 
-For quick testing purposes, Postmark lets you send test emails that won’t actually get delivered to the recipient. This method is typically used to verify that your data is valid. You can do this by passing `POSTMARK_API_TEST` as your server API token.
+For quick testing purposes though, Postmark lets you send test emails that won’t actually get delivered to the recipient. This method is typically used to verify that your data is valid. You can do this by passing `POSTMARK_API_TEST` as your server API token.
 
 ``` ruby
 server_token = 'POSTMARK_API_TEST'
