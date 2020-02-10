@@ -1,4 +1,4 @@
-To send a simple email, all you need to do is create Postmark API client and send a mail message.
+To send a simple email, all you need to do is create a Postmark API client and send a mail message.
 
 For these API requests you will need to use a server API token. 
 Once you obtain it, you will need to use server API client.
@@ -7,14 +7,14 @@ For quick testing purposes though, Postmark lets you send test emails that wonâ€
 
 ``` ruby
 server_token = 'POSTMARK_API_TEST'
-client = Postmark::ApiClient.new(<server token>, http_open_timeout: 15)
+client = Postmark::ApiClient.new(server token, http_open_timeout: 15)
 ```
 
 ### Sending a simple test email
 
 Once you set the test server token, you can send a test email message which will not be sent, but it will return a proper sending response, just like it would if the email was sent.
 
-The only difference between real and test message would be that in response, `message` would not say `OK`, but `Test job accepted`.
+The only difference between real sending response and test response is the message in the response. It would say `OK` in real response, and `Test job accepted` in test response.
 
 ``` ruby
 client.deliver(from: 'sheldon@bigbangtheory.com',
