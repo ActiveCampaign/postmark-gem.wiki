@@ -231,7 +231,7 @@ http_interactions:
       Accept:
       - application/json
       X-Postmark-Server-Token:
-      - abcxyz-123456
+      - your-server-token
       Accept-Encoding:
       - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
   response:
