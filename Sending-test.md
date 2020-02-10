@@ -24,3 +24,5 @@ client.deliver(from: 'sheldon@bigbangtheory.com',
 
 # => {:to=>"Leonard Hofstadter <leonard@bigbangtheory.com>", :submitted_at=>"2020-02-10T11:51:52.098666-05:00", :message_id=>"252a11e9-06c4-42d8-a6f1-8b992504ba2e", :error_code=>0, :message=>"Test job accepted"}
 ```
+
+For more detailed testing, we suggest [integration testing article](https://github.com/wildbit/postmark-gem/wiki/Integration-testing).
