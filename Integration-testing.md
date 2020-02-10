@@ -1,6 +1,6 @@
 There are a few ways to test your integration with Postmark when you're using the ruby gem. The simplest approach we've found utilizes [Webmock](https://rubygems.org/gems/webmock) and [VCR](https://rubygems.org/gems/vcr) to record real requests and response details which you can then write assertions against. 
 
-For very quick checks, you could do a simple send testing described in following [article](https://github.com/wildbit/postmark-gem/wiki/Sending-test), however for more detailed testing, we suggest approach from this article.
+For very quick checks, you could do a simple send testing described in the following [article](https://github.com/wildbit/postmark-gem/wiki/Sending-test), however for more detailed testing, we suggest approach from this article.
 
 This approach minimizes the amount of manual stubbing needed against the Postmark gem and lets you focus on the integration instead of stubbing our API.
 
