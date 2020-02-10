@@ -6,6 +6,7 @@
 ## API overview
 
 * [Email sending](https://github.com/wildbit/postmark-gem/wiki/Email-sending)
+* [Test email sending](https://github.com/wildbit/postmark-gem/wiki/Sending-test)
 * [Bounces](https://github.com/wildbit/postmark-gem/wiki/Bounces)
 * [Templates](https://github.com/wildbit/postmark-gem/wiki/Templates)
 * [Templates push](https://github.com/wildbit/postmark-gem/wiki/Templates-push)
