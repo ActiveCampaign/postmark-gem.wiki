@@ -14,7 +14,7 @@ client = Postmark::ApiClient.new(server token, http_open_timeout: 15)
 
 Once you set the test server token, you can send a test email message which will not be sent, but it will return a proper sending response, just like it would if the email was sent.
 
-The only difference between real sending response and test response is the message in the response. It would say `OK` in real response, and `Test job accepted` in test response.
+The only difference between the real sending response and the test response is the message in the response. It would say `OK` in real response, and `Test job accepted` in test response.
 
 ``` ruby
 client.deliver(from: 'sheldon@bigbangtheory.com',
