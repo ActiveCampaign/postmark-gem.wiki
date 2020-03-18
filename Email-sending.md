@@ -37,6 +37,22 @@ client.deliver(from: 'sheldon@bigbangtheory.com',
 # => {:to=>"Penny <penny@bigbangtheory.com>", :submitted_at=>"2013-05-09T03:00:55.4454938-04:00", :message_id=>"34aed4b3-3a95-xxxx-bd1d-88064909cc93", :error_code=>0, :message=>"OK"}
 ```
 
+### Sending a simple email to custom stream
+
+Check out the code below to see how to send a simple plain text email message.
+
+``` ruby
+client.deliver(from: 'sheldon@bigbangtheory.com',
+               to: 'Leonard Hofstadter <leonard@bigbangtheory.com>',
+               subject: 'Re: Come on, Sheldon. It will be fun.',
+               text_body: 'That\'s what you said about the Green Lantern.'
+               message_stream: 'outbound'
+)
+
+# => {:to=>"Leonard Hofstadter <leonard@bigbangtheory.com>", :submitted_at=>"2013-05-09T02:45:16.2059023-04:00", :message_id=>"b2b268e3-6a70-xxxx-b897-49c9eb8b1d2e", :error_code=>0, :message=>"OK"}
+```
+
+
 ### Sending an email with custom headers
 
 Check out the code below to see how to send a simple plain text email message.
