@@ -147,7 +147,7 @@ client.deliver_with_template(from: 'sheldon@bigbangtheory.com',
                              })
 ```
 
-You can still include the other fields that `deliver` method accepts such as :attachments, :tag, :track_opens, and others. You can view the full list of options at [Postmark API Docs](http://developer.postmarkapp.com/developer-api-templates.html#email-with-template)
+You can still include the other fields that `deliver` method accepts such as :attachments, :tag, :track_opens, :message_stream and others. You can view the full list of options at [Postmark API Docs](http://developer.postmarkapp.com/developer-api-templates.html#email-with-template)
 
 ### Send batch email with templates
 
