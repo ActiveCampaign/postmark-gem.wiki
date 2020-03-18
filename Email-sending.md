@@ -37,7 +37,7 @@ client.deliver(from: 'sheldon@bigbangtheory.com',
 # => {:to=>"Penny <penny@bigbangtheory.com>", :submitted_at=>"2013-05-09T03:00:55.4454938-04:00", :message_id=>"34aed4b3-3a95-xxxx-bd1d-88064909cc93", :error_code=>0, :message=>"OK"}
 ```
 
-### Sending a simple email to custom stream
+### Sending a simple email to custom message stream
 
 Check out the code below to see how to send a simple plain text email message.
 
