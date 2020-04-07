@@ -9,7 +9,7 @@ client = Postmark::ApiClient.new(server_token)
 ### Get list of available suppressions
 
 ``` ruby
-suppressions = client.get_suppressions_dump(:outbound)
+suppressions = client.dump_suppressions(:outbound)
 
 suppressions.first
 # => {:email_address=>"john@example.com", :suppression_reason=>"HardBounce", :origin=>"Recipient", :created_at=>"2019-08-20T05:53:40-04:00"}
