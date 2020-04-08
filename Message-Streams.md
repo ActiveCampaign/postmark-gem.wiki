@@ -1,4 +1,10 @@
-# Create a message stream
+To interact with message streams you will need an instance of _Postmark::ApiClient_:
+
+```ruby
+client = Postmark::ApiClient.new('<your server token>')
+```
+
+####  Create a message stream
 
 ```ruby
 client.create_message_stream(name: 'Ruby Newsletter', id: 'ruby-newsletter', message_stream_type: 'Broadcasts')
@@ -12,7 +18,7 @@ client.create_message_stream(name: 'Ruby Newsletter', id: 'ruby-newsletter', mes
 #  :archived_at=>nil}
 ```
 
-# Update message stream
+#### Update message stream
 
 ```ruby
 client.update_message_stream('ruby-newsletter', description: 'Weekly Ruby Newsletter')
@@ -26,7 +32,7 @@ client.update_message_stream('ruby-newsletter', description: 'Weekly Ruby Newsle
 #  :archived_at=>nil}
 ```
 
-# Fetch message stream
+#### Fetch message stream
 
 ```ruby
 client.get_message_stream('ruby-newsletter')
@@ -40,4 +46,9 @@ client.get_message_stream('ruby-newsletter')
 #  :archived_at=>nil}
 ```
 
-# Listing message streams
+#### List message streams
+
+```ruby
+client.message_streams.map { |h| h[:name] }
+# ["Default Inbound Stream", "Default Transactional Stream", "Ruby Newsletter"]
+```
