@@ -47,6 +47,7 @@ message = Mail.new do
   subject         'Re: Come on, Sheldon. It will be fun.'
   body            'That\'s what you said about the Green Lantern movie. You' \
                   'were 114 minutes of wrong.'
+  message_stream  'outbound' # optional
 
   delivery_method Mail::Postmark, :api_token => 'your-postmark-api-token'
 end
