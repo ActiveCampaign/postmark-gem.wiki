@@ -12,7 +12,7 @@
 * [Templates push](https://github.com/wildbit/postmark-gem/wiki/Templates-push)
 * [Server](https://github.com/wildbit/postmark-gem/wiki/Server)
 * [Servers](https://github.com/wildbit/postmark-gem/wiki/Servers)
-* [Message Streams](https://github.com/wildbit/postmark-gem/wiki/MessageStreams)
+* [Message Streams](https://github.com/wildbit/postmark-gem/wiki/Message-Streams)
 * [Webhooks](https://github.com/wildbit/postmark-gem/wiki/Webhooks)
 * [Messages](https://github.com/wildbit/postmark-gem/wiki/Messages)
 * [Domains](https://github.com/wildbit/postmark-gem/wiki/Domains)
