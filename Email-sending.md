@@ -45,7 +45,7 @@ Check out the code below to see how to send a simple plain text email message.
 client.deliver(from: 'sheldon@bigbangtheory.com',
                to: 'Leonard Hofstadter <leonard@bigbangtheory.com>',
                subject: 'Re: Come on, Sheldon. It will be fun.',
-               text_body: 'That\'s what you said about the Green Lantern.'
+               text_body: 'That\'s what you said about the Green Lantern.',
                message_stream: 'outbound'
 )
 
