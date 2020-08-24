@@ -14,7 +14,7 @@ Sending email with [Postmark](https://postmarkapp.com/) is super easy, check out
 
 ``` ruby
 server_token = 'xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx'
-client = Postmark::ApiClient.new('server token', http_open_timeout: 15)
+client = Postmark::ApiClient.new(server_token, http_open_timeout: 15)
 
 client.deliver(from: 'sheldon@bigbangtheory.com',
                to: 'Leonard Hofstadter <leonard@bigbangtheory.com>',
