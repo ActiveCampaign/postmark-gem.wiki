@@ -1,1 +1,3 @@
-This page will contain known problems you could encounter while using the library and how to resolve them.
+# TLS issues
+
+In case you are running into issues with TLS while using the gem, make sure to update to version 1.21.3 or later.
