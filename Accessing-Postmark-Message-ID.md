@@ -18,7 +18,7 @@ message['X-PM-Message-ID'].to_s
 # => cadba131-f6d6-4cfc-9892-16ee738ba54c
 ```
 
-In case of using Rails ActionMailer , retrieving identifier by "X-PM-Message-ID" header is the way to go.
+In case of using Rails ActionMailer , retrieving identifier by `X-PM-Message-ID` header is the way to go.
 
 You can also access Postmark message ID from sent email response. In this case, identifier is accessible by `:message_id`.
 
