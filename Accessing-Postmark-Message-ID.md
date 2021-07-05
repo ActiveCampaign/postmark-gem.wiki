@@ -4,6 +4,7 @@ In case of email messages, identifier is stored within X-PM-Message-ID header.
 This identifier can be used to for things like [retrieving bounce details](http://blog.postmarkapp.com/post/24970994681/using-messageid-to-retrieve-bounces) later. 
 
 The example below shows you how to access the Postmark Message ID from sent email headers.
+Keep in mind that this header will be sent once the email is sent to Postmark for delivery, not before.
 
 ``` ruby
 server_token = 'xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx'
