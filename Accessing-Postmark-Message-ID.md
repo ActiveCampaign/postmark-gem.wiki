@@ -23,11 +23,7 @@ You can also access Postmark message ID from sent email response. In this case, 
 ``` ruby
 client.deliver({from: 'john@example.com', to: 'smith@example.com', html_body: 'test', subject: 'Welcome email'})
 
-# => {:to=>"john@example.com",
-# =>  :submitted_at=>"2021-07-05T12:55:25.6949168Z",
-# =>  :message_id=>"123456-111c-111-1234567890",
-# =>  :error_code=>0,
-# =>  :message=>"OK"}
+# => {:to=>"john@example.com",:submitted_at=>"2021-07-05T12:55:25.6949168Z",:message_id=>"123456-111c-111-1234567890",:error_code=>0,:message=>"OK"}
 ```
 
 Postmark message id is stored within "X-PM-Message-ID" header, not "Message-ID" header of the email sent for reason of not altering any identifiers which are not Postmark related. Postmark related headers will always start with "X-PM" to not interfere any other headers.
