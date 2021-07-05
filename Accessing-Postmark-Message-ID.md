@@ -1,7 +1,7 @@
 Each email message sent by Postmark will contain a unique Postmark message ID. 
 In case of email messages, identifier is stored within X-PM-Message-ID header.
 
-This identifier can be used to for things like [retrieving bounce details](http://blog.postmarkapp.com/post/24970994681/using-messageid-to-retrieve-bounces)later. 
+This identifier can be used to for things like [retrieving bounce details](http://blog.postmarkapp.com/post/24970994681/using-messageid-to-retrieve-bounces) later. 
 
 The example below shows you how to access the Postmark Message ID from sent email headers.
 
