@@ -13,7 +13,7 @@ client = Postmark::AccountApiClient.new(account_token, secure: true)
 ``` ruby
 client.get_domains(offset: 0, count: 30)
 
-# => [{"name": "wildbit.com", "spf_verified": true, "dkim_verified": true, "weak_dkim": false, "return_path_domain_verified": false, "id": 3 }]
+# => [{"name": "example.com", "spf_verified": true, "dkim_verified": true, "weak_dkim": false, "return_path_domain_verified": false, "id": 3 }]
 ```
 
 To retrieve domains enumerator:
@@ -22,9 +22,9 @@ To retrieve domains enumerator:
 client.domains.map { |s| s[:id] }
 # => [2]
 
-client.domains.lazy.select { |s| s[:name] == 'wildbit.com' }.first(2)
+client.domains.lazy.select { |s| s[:name] == 'example.com' }.first(2)
 
-# => [{"name": "wildbit.com", "spf_verified": true, "dkim_verified": true, "weak_dkim": false, "return_path_domain_verified": false, "id": 3 }]
+# => [{"name": "example.com", "spf_verified": true, "dkim_verified": true, "weak_dkim": false, "return_path_domain_verified": false, "id": 3 }]
 
 client.domains.size # Lazily evaluated on Ruby 2.0.0 and above, not supported on legacy Ruby versions
 # => 1
