@@ -13,7 +13,7 @@ You can easily list and manage all sender signatures within your account.
 ``` ruby
 client.get_signatures(offset: 0, count: 30)
 
-# => [{:domain=>"wildbit.com", :email_address=>"info@wildbit.com", :reply_to_email_address=>"", :name=>"Wildbit", :confirmed=>true, :id=>2}]
+# => [{:domain=>"example.com", :email_address=>"info@example.com", :reply_to_email_address=>"", :name=>"My Business", :confirmed=>true, :id=>2}]
 ```
 
 Get a signatures enumerator:
@@ -22,8 +22,8 @@ Get a signatures enumerator:
 client.signatures.map { |s| s[:id] }
 # => [2]
 
-client.signatures.lazy.select { |s| s[:domain] == 'wildbit.com' }.first(2)
-# => [{:domain=>"wildbit.com", :email_address=>"info@wildbit.com", :reply_to_email_address=>"", :name=>"Wildbit", :confirmed=>true, :id=>2}]
+client.signatures.lazy.select { |s| s[:domain] == 'example.com' }.first(2)
+# => [{:domain=>"example.com", :email_address=>"info@example.com", :reply_to_email_address=>"", :name=>"My Business", :confirmed=>true, :id=>2}]
 
 client.signatures.size # Lazily evaluated on Ruby 2.0.0 and above, not supported on legacy Ruby versions
 # => 1
@@ -36,7 +36,7 @@ client.signatures.count # Calculates a count through iteration
 
 ``` ruby
 client.get_sender(1)
-# => {:domain=>"wildbit.com", :email_address=>"support@postmarkapp.com", ... }
+# => {:domain=>"example.com", :email_address=>"support@postmarkapp.com", ... }
 ```
 
 ### Create a new sender signature
@@ -52,7 +52,7 @@ client.create_sender(name: 'Postmark', from_email: 'support@postmarkapp.com')
 ``` ruby
 client.update_sender(1, name: 'Postmarkapp')
 
-# => {:domain=>"wildbit.com", :email_address=>"support@postmarkapp.com", :reply_to_email_address=>"", :name=>"Postmarkapp", :confirmed=>false, ..., :id=>1}
+# => {:domain=>"example.com", :email_address=>"support@postmarkapp.com", :reply_to_email_address=>"", :name=>"Postmarkapp", :confirmed=>false, ..., :id=>1}
 ```
 
 **Delete existing sender signature**
